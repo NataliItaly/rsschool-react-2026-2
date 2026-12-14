@@ -4,7 +4,7 @@
   align-items: center;
   gap: 10px;
   position: relative;
-  margin-bottom: 20px;
+  margin: 20px 0;
 }
 
 .search-input__label {

@@ -1,5 +1,6 @@
 import SearchBar from './components/SearchBar/SearchBar';
 import type { Units } from './types/types';
+import './style.css';
 
 function handleSearch(query: string, units: Units) {
   console.log('Search query:', query);
@@ -9,7 +10,7 @@ function handleSearch(query: string, units: Units) {
 export function App() {
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
+      <h1>Weather Dashboard</h1>
       <SearchBar onSearch={handleSearch} />
     </main>
   );
