@@ -15,3 +15,11 @@
 ### Concepts discussed with AI
 
 - Understood the AI-Native workflow for this task: using `CLAUDE.md` / `copilot-instructions.md` as coaching rules, maintaining an append-only `CHANGELOG.md`, and documenting architectural trade-offs before writing code.
+
+## 2026-12-14 — Units selector controls
+
+- **Did:** Presented the units-selector options and recorded the student's design choice.
+- **Options considered:** Two radio inputs versus two `<button type="button">` controls using the existing `Button` component. Criteria: native keyboard semantics, reuse of shared UI, and testing active state through `aria-pressed`.
+- **Decision & justification:** The student chose two buttons with `aria-pressed`, because this reuses the `Button` component and makes the active state convenient to verify with `getByRole` and `aria-pressed`.
+- **Concepts explained:** Button controls require explicit active-state semantics and a controlled state value; `aria-pressed` communicates which option is selected.
+- **TODO:** Implement `UnitSelector` and connect its controlled `metric` / `imperial` state to `SearchBar`. Revisit the exact shared `Button` props as the component is created.
