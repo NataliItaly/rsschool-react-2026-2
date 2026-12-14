@@ -23,3 +23,11 @@
 - **Decision & justification:** The student chose two buttons with `aria-pressed`, because this reuses the `Button` component and makes the active state convenient to verify with `getByRole` and `aria-pressed`.
 - **Concepts explained:** Button controls require explicit active-state semantics and a controlled state value; `aria-pressed` communicates which option is selected.
 - **TODO:** Implement `UnitSelector` and connect its controlled `metric` / `imperial` state to `SearchBar`. Revisit the exact shared `Button` props as the component is created.
+
+## 2026-12-14 — Controlled SearchBar state
+
+- **Did:** Presented the state-placement choice for the controlled search input and units selector.
+- **Options considered:** Keeping query and units state in `App` versus keeping draft query and units in `SearchBar`. Criteria: render scope, whether the values are needed elsewhere, submission timing, and ability to validate or clear the query.
+- **Decision & justification:** The student chose to keep the draft query and units locally in `SearchBar`, because this limits input rerenders to the search area and allows React to control validation and clearing. `SearchBar` passes the final `query` and `units` to `App` only through `onSearch(query, units)` on form submission.
+- **Concepts explained:** Controlled inputs keep their value in state; local form state differs from submitted application state, and callback props transfer results to the parent without lifting every intermediate edit.
+- **TODO:** Implement `SearchBar` as a form; define explicit `Units` and submission props; connect submit handling and unit changes. Revisit whether `units` belongs in the same local state after Feature 3 adds fetch behavior.
