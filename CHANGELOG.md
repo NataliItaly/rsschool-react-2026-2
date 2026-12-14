@@ -31,3 +31,11 @@
 - **Decision & justification:** The student chose to keep the draft query and units locally in `SearchBar`, because this limits input rerenders to the search area and allows React to control validation and clearing. `SearchBar` passes the final `query` and `units` to `App` only through `onSearch(query, units)` on form submission.
 - **Concepts explained:** Controlled inputs keep their value in state; local form state differs from submitted application state, and callback props transfer results to the parent without lifting every intermediate edit.
 - **TODO:** Implement `SearchBar` as a form; define explicit `Units` and submission props; connect submit handling and unit changes. Revisit whether `units` belongs in the same local state after Feature 3 adds fetch behavior.
+
+## 2026-12-14 — Empty-search validation message
+
+- **Did:** The student selected the validation text shown when a search is submitted with blank or whitespace-only input.
+- **Options considered:** A concise prompt such as “Enter city name” versus an explicit validation message. Criteria: clarity about why submission was rejected and consistency with the input label and placeholder.
+- **Decision & justification:** The student chose “City name is required” because it serves as an explicit validation message, distinct from the placeholder’s instruction “Enter city name.”
+- **Concepts explained:** Trimming input before validation treats whitespace-only input as empty and prevents an invalid search request.
+- **TODO:** Resolve whether changing units should only affect the next submitted search or repeat the current search.

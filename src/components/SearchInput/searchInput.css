@@ -1,0 +1,39 @@
+.search-input {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-input__label {
+  position: absolute;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 0;
+  border: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+
+.search-input__input {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.search-input__error {
+  position: absolute;
+  bottom: -20px;
+  left: 10px;
+  width: 100%;
+  height: 20px;
+  color: red;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+}
