@@ -21,3 +21,9 @@
   color: #000;
   border-color: #ccc;
 }
+
+.button--tertiary {
+  background-color: #cee1f5;
+  color: #000;
+  border-color: #79b5f5;
+}

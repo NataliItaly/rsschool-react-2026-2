@@ -9,6 +9,34 @@ export interface CachedWeather {
   readonly fetchedAt: number;
 }
 
+export type SavedLocationsAction =
+  | {
+      type: 'ADD';
+      payload: SavedLocation;
+    }
+  | {
+      type: 'REMOVE';
+      payload: { id: string };
+    }
+  | {
+      type: 'FETCH_START';
+      payload: { id: string };
+    }
+  | {
+      type: 'FETCH_SUCCESS';
+      payload: {
+        id: string;
+        weather: CachedWeather;
+      };
+    }
+  | {
+      type: 'FETCH_ERROR';
+      payload: {
+        id: string;
+        error: string;
+      };
+    };
+
 export interface SavedLocation {
   readonly id: string;
   readonly name: string;

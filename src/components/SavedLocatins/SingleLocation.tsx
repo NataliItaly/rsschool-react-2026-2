@@ -22,7 +22,9 @@ export default function SingleLocation({ location, handleRemoveLocation }: Singl
           <p>Weather Code: {weather.code}</p>
         </div>
       )}
-      <Button onClick={() => handleRemoveLocation(location.id)}>Remove</Button>
+      <Button onClick={() => handleRemoveLocation(location.id)} variant="tertiary">
+        Remove
+      </Button>
     </div>
   );
 }

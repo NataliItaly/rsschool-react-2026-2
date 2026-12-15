@@ -2,3 +2,7 @@
   width: 160px;
   padding: 10px;
 }
+
+.single-location button {
+  font-size: 14px;
+}

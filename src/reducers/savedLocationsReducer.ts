@@ -1,32 +1,4 @@
-import type { SavedLocation, CachedWeather } from '../types/types';
-
-export type SavedLocationsAction =
-  | {
-      type: 'ADD';
-      payload: SavedLocation;
-    }
-  | {
-      type: 'REMOVE';
-      payload: { id: string };
-    }
-  | {
-      type: 'FETCH_START';
-      payload: { id: string };
-    }
-  | {
-      type: 'FETCH_SUCCESS';
-      payload: {
-        id: string;
-        weather: CachedWeather;
-      };
-    }
-  | {
-      type: 'FETCH_ERROR';
-      payload: {
-        id: string;
-        error: string;
-      };
-    };
+import type { SavedLocation, SavedLocationsAction } from '../types/types';
 
 export function savedLocationsReducer(
   state: SavedLocation[],

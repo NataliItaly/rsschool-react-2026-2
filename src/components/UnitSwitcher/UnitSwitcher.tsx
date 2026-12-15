@@ -10,14 +10,14 @@ export default function UnitSwitcher({ units, handleUnitChange }: UnitSwitcherPr
   return (
     <div className="search-bar__metrics">
       <Button
-        variant={units === 'metric' ? 'primary' : 'secondary'}
+        variant={units === 'metric' ? 'tertiary' : 'secondary'}
         onClick={() => handleUnitChange('metric')}
         ariaPressed={units === 'metric'}
       >
         °C
       </Button>
       <Button
-        variant={units === 'imperial' ? 'primary' : 'secondary'}
+        variant={units === 'imperial' ? 'tertiary' : 'secondary'}
         onClick={() => handleUnitChange('imperial')}
         ariaPressed={units === 'imperial'}
       >

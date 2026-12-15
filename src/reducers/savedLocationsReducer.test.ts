@@ -34,7 +34,7 @@ const florence: SavedLocation = {
 
 const initialState: SavedLocation[] = [rome, florence];
 
-describe('savedLocationsReducer', () => {
+function testAddAndRemove() {
   it('adds a new location', () => {
     const newLocation: SavedLocation = {
       id: 'pisa-id',
@@ -65,7 +65,9 @@ describe('savedLocationsReducer', () => {
     expect(result[0]).toEqual(florence);
     expect(initialState).toHaveLength(2);
   });
+}
 
+function testFetchStartAndSuccess() {
   it('sets only the selected location status to loading', () => {
     const result = savedLocationsReducer(initialState, {
       type: 'FETCH_START',
@@ -102,7 +104,9 @@ describe('savedLocationsReducer', () => {
     expect(result[1]).toBe(florence);
     expect(initialState[0].weather).toEqual(rome.weather);
   });
+}
 
+function testFetchError() {
   it('sets error only for the selected location and preserves cached weather', () => {
     const errorMessage = 'Could not load the weather.';
 
@@ -123,4 +127,10 @@ describe('savedLocationsReducer', () => {
     // Other locations must remain unchanged.
     expect(result[1]).toBe(florence);
   });
+}
+
+describe('savedLocationsReducer', () => {
+  testAddAndRemove();
+  testFetchStartAndSuccess();
+  testFetchError();
 });
