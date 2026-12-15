@@ -2,24 +2,24 @@ import React, { useState, type SubmitEventHandler } from 'react';
 
 import SearchInput from '../SearchInput/SearchInput';
 import Button from '../Button/Button';
+import UnitSwitcher from '../UnitSwitcher/UnitSwitcher';
 import type { Units } from '../../types/types';
 import './searchBar.css';
 
 export interface SearchBarProps {
-  readonly onSearch: (query: string, units: Units) => void;
-  readonly defaultQuery?: string;
-  readonly defaultUnits?: Units;
+  readonly onSearch: (query: string) => void;
+  readonly units?: Units;
   readonly isLoading?: boolean;
+  readonly setUnits: (units: Units) => void;
 }
 
 export default function SearchBar({
   onSearch,
-  defaultQuery = '',
-  defaultUnits = 'metric',
+  units = 'metric',
   isLoading = false,
+  setUnits,
 }: SearchBarProps) {
-  const [searchValue, setSearchValue] = useState(defaultQuery);
-  const [units, setUnits] = useState<Units>(defaultUnits);
+  const [searchValue, setSearchValue] = useState('');
   const [error, setError] = useState('');
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,7 +37,7 @@ export default function SearchBar({
     }
 
     setError('');
-    onSearch(trimmedQuery, units);
+    onSearch(trimmedQuery);
     setSearchValue('');
   };
 
@@ -53,22 +53,7 @@ export default function SearchBar({
       <Button type="submit" disabled={isLoading}>
         Search
       </Button>
-      <div className="search-bar__metrics">
-        <Button
-          variant={units === 'metric' ? 'primary' : 'secondary'}
-          onClick={() => handleUnitChange('metric')}
-          ariaPressed={units === 'metric'}
-        >
-          °C
-        </Button>
-        <Button
-          variant={units === 'imperial' ? 'primary' : 'secondary'}
-          onClick={() => handleUnitChange('imperial')}
-          ariaPressed={units === 'imperial'}
-        >
-          °F
-        </Button>
-      </div>
+      <UnitSwitcher units={units} handleUnitChange={handleUnitChange} />
     </form>
   );
 }
