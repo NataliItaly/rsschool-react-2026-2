@@ -55,7 +55,6 @@ export function App() {
     return () => {
       controller.abort();
     };
-    // dependency: the effect is triggered when the searchRequest changes
   }, [searchQuery]);
 
   // 3. A handler that only issues a request but does NOT perform a fetch.
@@ -65,6 +64,7 @@ export function App() {
       return;
     }
     setError('');
+    setWeather(null);
     setIsLoading(true);
     setSearchQuery(query);
   };
@@ -73,7 +73,9 @@ export function App() {
     <main>
       <h1>Weather Dashboard</h1>
       <SearchBar onSearch={handleSearch} units={units} setUnits={setUnits} />
-      {weather && !isLoading && <DisplayWeather weather={weather} units={units} />}
+      {weather && !isLoading && (
+        <DisplayWeather weather={weather} units={units} />
+      )}
       {error && <ErrorMessage message={error} />}
       {isLoading && <Loader />}
     </main>
