@@ -1,4 +1,4 @@
-import type { WeatherData, GeoCity } from '../types/types';
+import type { CurrentWeather, WeatherData, GeoCity } from '../types/types';
 
 export async function fetchWeatherByCity(
   query: string,
@@ -7,7 +7,12 @@ export async function fetchWeatherByCity(
   const city = await geocodeCity(query, signal);
   const weather = await fetchCurrentWeather(city.latitude, city.longitude, signal);
 
-  return { ...weather, cityName: city.name };
+  return {
+    ...weather,
+    cityName: city.name,
+    latitude: city.latitude,
+    longitude: city.longitude,
+  };
 }
 
 async function geocodeCity(name: string, signal?: AbortSignal): Promise<GeoCity> {
@@ -38,7 +43,7 @@ async function fetchCurrentWeather(
   lat: number,
   lon: number,
   signal?: AbortSignal,
-): Promise<Omit<WeatherData, 'cityName'>> {
+): Promise<Omit<CurrentWeather, 'cityName'>> {
   const tempUnit = 'celsius';
   const windUnit = 'kmh';
 
@@ -70,4 +75,12 @@ async function fetchCurrentWeather(
     windSpeed: current.wind_speed_10m ?? 0,
     weatherCode: current.weather_code ?? 0,
   };
+}
+
+export async function fetchWeatherByCoordinates(
+  latitude: number,
+  longitude: number,
+  signal?: AbortSignal,
+): Promise<CurrentWeather> {
+  return await fetchCurrentWeather(latitude, longitude, signal);
 }
