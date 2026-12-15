@@ -1,18 +1,35 @@
 export type Units = 'metric' | 'imperial';
 
+export type Status = 'idle' | 'loading' | 'success' | 'error';
+
+export interface CachedWeather {
+  readonly tempC: number;
+  readonly windSpeed: number;
+  readonly code: number;
+  readonly fetchedAt: number;
+}
+
+export interface SavedLocation {
+  readonly id: string;
+  readonly name: string;
+  readonly latitude: number;
+  readonly longitude: number;
+  readonly units: Units;
+  readonly weather?: CachedWeather;
+  readonly status: Status;
+  readonly error?: string;
+}
+
 export interface CurrentWeather {
   temperature: number;
   windSpeed: number;
   weatherCode: number;
 }
 
-export interface WeatherData {
+export interface WeatherData extends CurrentWeather {
   readonly cityName: string;
   readonly latitude: number;
   readonly longitude: number;
-  readonly temperature: number;
-  readonly windSpeed: number;
-  readonly weatherCode: number;
 }
 
 export interface GeoCity {

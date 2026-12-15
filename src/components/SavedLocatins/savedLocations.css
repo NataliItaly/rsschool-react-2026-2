@@ -1,0 +1,25 @@
+.saved-locations {
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.saved-locations__title {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.saved-locations__no-locations {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+}
+
+.saved-locations__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}

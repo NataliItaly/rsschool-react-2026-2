@@ -43,7 +43,7 @@ async function fetchCurrentWeather(
   lat: number,
   lon: number,
   signal?: AbortSignal,
-): Promise<Omit<CurrentWeather, 'cityName'>> {
+): Promise<CurrentWeather> {
   const tempUnit = 'celsius';
   const windUnit = 'kmh';
 

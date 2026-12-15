@@ -47,3 +47,59 @@
 - **Decision & justification:** The student chose metric API data, because it gives a unified stored representation and separates fetching from display.
 - **Concepts explained:** `units` can drive render-time conversion without being an effect dependency; an `AbortSignal` must be forwarded to every fetch in the request chain for cancellation to cover both API calls.
 - **TODO:** Use fixed metric parameters in the API, forward the signal through geocoding and weather fetching, connect temperature and wind conversions to rendered weather, and verify repeated searches and cancellation behavior.
+
+## 2026-12-15 — Extract weather search hook
+
+- **Did:** Recorded the student's rationale for extracting search state and request lifecycle from `App` into `useWeatherSearch`.
+- **Options considered:** Keep the fetch/state logic inline in `App` versus extract it into a custom hook. Criteria: separation between data logic and UI composition, independent testability, and likely reuse. Reading: `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** The student chose `useWeatherSearch` because separating search logic from interface composition makes it easier to test, maintain, and support independently; reuse is a possible secondary benefit.
+- **Concepts explained:** Custom hooks can encapsulate stateful behavior while leaving a component focused on rendering.
+- **TODO:** Decide whether Feature 4's saved-locations collection should use `useState` or `useReducer` before implementation.
+
+## 2026-12-15 — Saved-locations state management
+
+- **Did:** Recorded the student's choice of `useReducer` for the saved-locations collection and per-location fetch lifecycle.
+- **Options considered:** `useState` with immutable updates in handlers versus `useReducer` with explicit add, remove, and fetch lifecycle actions. Criteria: keeping collection changes consistent, modeling each location's `idle → loading → success/error` state, and testing update logic independently. Reading: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`); `docs/TASK.md` → Feature 4.
+- **Decision & justification:** The student chose `useReducer` because the list has related operations and each location's lifecycle should update consistently; a pure reducer centralizes transitions and is independently testable.
+- **Concepts explained:** Reducers describe state transitions as pure functions of current state and an action; actions can target an item by ID so its lifecycle changes without altering others.
+- **TODO:** Sketch the saved-locations UI and how users add the current search result, remove an item, and trigger that item's refetch before implementation.
+
+## 2026-12-15 — Saved-location behavior model
+
+- **Did:** Recorded the student's behavior model for saving the current result, removing one location, and refreshing one location independently.
+- **Options considered:** Save by reusing the search result versus issuing another request; identify duplicates by coordinates versus another stable key; on refresh failure, discard old weather versus retain it. Criteria: avoid unnecessary requests and duplicate locations, isolate per-item changes, and preserve useful cached data. Reading: `docs/TASK.md` → Feature 4 and Feature 6.
+- **Decision & justification:** The student chose to save the already-fetched result without another request, prevent duplicate cities using coordinates, remove only the matching ID, and preserve prior weather if a refresh fails, because each operation should affect only the targeted record and stale-but-useful data should not be lost.
+- **Concepts explained:** Per-location request lifecycle can be updated by ID; a failed refresh can set status/error while retaining cached weather.
+- **TODO:** Decide the duplicate UX (disable Save or show “Already saved”) and confirm how the API's current weather fields map into Feature 4's required cached shape (`tempC`, `code`, `fetchedAt`) before implementation.
+
+## 2026-12-15 — Saved-location duplicate UX and cache shape
+
+- **Did:** Recorded the student's choices for duplicate-save feedback and cached weather fields.
+- **Options considered:** Disable Save and label it “Already saved” versus allowing a click with a separate message; keep the task's minimum cache (`tempC`, `code`, `fetchedAt`) versus also persist `windSpeed`. Criteria: immediate and unobtrusive duplicate feedback, display completeness without another request, and alignment with the task's minimum required shape.
+- **Decision & justification:** The student chose a disabled “Already saved” button, checked by coordinates, and an extended cache including `windSpeed`, because saved cards should display weather as completely as the search result.
+- **Concepts explained:** The task's stated cache fields are a minimum shape; adding a field is compatible when it supports required UI without undermining the contract.
+- **TODO:** Define whether per-location refresh should query by the saved city name or stored coordinates, and specify whether `fetchedAt` represents request start or successful response time. Top-level coordinates are required by Feature 4.
+
+## 2026-12-15 — Saved-location refresh semantics
+
+- **Did:** Recorded the student's choices for refreshing a saved location and setting its successful-fetch timestamp.
+- **Options considered:** Refresh using the saved city name (with geocoding) versus its stored coordinates; set `fetchedAt` at request start versus after successful weather retrieval. Criteria: avoid unnecessary API calls, preserve the saved point's identity, and make the timestamp accurately describe fresh cached data.
+- **Decision & justification:** The student chose direct coordinate-based weather refresh via `fetchWeatherByCoordinates` because the coordinates already identify the saved location and avoid another geocoding request; `fetchedAt` will be set only after new weather data is successfully received.
+- **Concepts explained:** Updating by coordinates can skip geocoding; on a failed refresh, the previous cached weather and its prior successful timestamp remain valid.
+- **TODO:** Define reducer state/actions and the effect lifecycle for individual refreshes before implementing Feature 4.
+
+## 2026-12-15 — Saved-locations reducer draft
+
+- **Did:** Reviewed the student's reducer and tests for `ADD`, `REMOVE`, `FETCH_START`, `FETCH_SUCCESS`, and `FETCH_ERROR` transitions.
+- **Options considered:** N/A — implementation follows the previously recorded `useReducer` decision and saved-location behavior model.
+- **Decision & justification:** Existing choices remain: reducer-based state transitions, per-location updates by ID, and preservation of cached weather on refresh failure.
+- **Concepts explained:** The reducer uses immutable updates and limits fetch lifecycle changes to the matching ID; reducer tests check that other array entries and the source fixtures stay unchanged.
+- **TODO:** Consider guarding against duplicate coordinates in the reducer as well as the Save UI; run the focused reducer tests once project-local dependencies are available. The attempted local test command could not resolve the project Vitest/Vite installation.
+
+## 2026-12-15 — Duplicate check ownership
+
+- **Did:** Recorded the student's decision to keep duplicate-coordinate checking in the add-location flow rather than add it to the reducer.
+- **Options considered:** Enforce coordinate uniqueness in the add flow versus enforce it centrally in the reducer. Criteria: whether duplicate prevention belongs to the add interaction or is a state invariant that every dispatch must guarantee.
+- **Decision & justification:** The student chose the add flow because the reducer should perform state changes while the add logic handles interaction rules; the reducer remains focused on explicit action transitions.
+- **Concepts explained:** Duplicate detection can be implemented at either boundary; guarding only the add flow is sufficient when all additions go through that flow, while reducer-level validation provides stronger protection if other dispatch paths are introduced.
+- **TODO:** Keep the reducer generic for now; revisit centralized uniqueness only if other code paths can dispatch `ADD`. The focused reducer test command now exits successfully in the project terminal.

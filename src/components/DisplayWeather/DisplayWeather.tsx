@@ -1,3 +1,4 @@
+import Button from '../Button/Button';
 import { convertTemperature, kilometersPerHourToMilesPerHour } from '../../utils/conversions';
 import type { Units, WeatherData } from '../../types/types';
 import './displayWeather.css';
@@ -5,9 +6,16 @@ import './displayWeather.css';
 export interface DisplayWeatherProps {
   readonly weather: WeatherData;
   readonly units: Units;
+  readonly handleSaveLocation: () => void;
+  readonly isSaved?: boolean;
 }
 
-export default function DisplayWeather({ weather, units }: DisplayWeatherProps) {
+export default function DisplayWeather({
+  weather,
+  units,
+  handleSaveLocation,
+  isSaved,
+}: DisplayWeatherProps) {
   const { cityName, temperature, windSpeed } = weather;
 
   const convertedTemperature = convertTemperature(temperature, units);
@@ -24,6 +32,13 @@ export default function DisplayWeather({ weather, units }: DisplayWeatherProps) 
         <div className="display-weather__wind-speed">
           Wind: {convertedWindSpeed.toFixed(1)} {units === 'metric' ? 'km/h' : 'mph'}
         </div>
+        <Button
+          onClick={handleSaveLocation}
+          disabled={isSaved}
+          variant={isSaved ? 'secondary' : 'primary'}
+        >
+          {isSaved ? 'Already Saved' : 'Save Location'}
+        </Button>
       </div>
     </div>
   );
