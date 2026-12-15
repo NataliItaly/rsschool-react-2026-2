@@ -39,3 +39,11 @@
 - **Decision & justification:** The student chose “City name is required” because it serves as an explicit validation message, distinct from the placeholder’s instruction “Enter city name.”
 - **Concepts explained:** Trimming input before validation treats whitespace-only input as empty and prevents an invalid search request.
 - **TODO:** Resolve whether changing units should only affect the next submitted search or repeat the current search.
+
+## 2026-12-15 — Canonical metric weather data
+
+- **Did:** Recorded the student's decision to fetch and store weather in metric units and convert values for display.
+- **Options considered:** Request the selected units from the API versus always request Celsius and km/h, then convert for display. Criteria: consistency of stored values and whether switching units should require another request. Reading: `docs/hooks.md` → Basic Hooks (`useEffect`).
+- **Decision & justification:** The student chose metric API data, because it gives a unified stored representation and separates fetching from display.
+- **Concepts explained:** `units` can drive render-time conversion without being an effect dependency; an `AbortSignal` must be forwarded to every fetch in the request chain for cancellation to cover both API calls.
+- **TODO:** Use fixed metric parameters in the API, forward the signal through geocoding and weather fetching, connect temperature and wind conversions to rendered weather, and verify repeated searches and cancellation behavior.
