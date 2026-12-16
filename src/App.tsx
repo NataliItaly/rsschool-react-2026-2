@@ -1,18 +1,38 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 import SearchBar from './components/SearchBar/SearchBar';
-import DisplayWeather from './components/DisplayWeather/DisplayWeather';
-import ErrorMessage from './components/ErrorMessage/ErrorMessage';
-import Loader from './components/Loader/Loader';
+import QueryResult from './components/QueryResult/QueryResult';
 import SavedLocations from './components/SavedLocatins/SavedLocations';
-import type { Units } from './types/types';
+import type { Units, CurrentCity } from './types/types';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import { useSavedLocations } from './hooks/useSavedLocations';
+import { useLocalStorageState } from './hooks/useLocalStorageState';
 import './style.css';
 
 export function App() {
-  const [units, setUnits] = useState<Units>('metric');
-  const { weather, isLoading, error, handleSearch } = useWeatherSearch();
+  const [units, setUnits] = useLocalStorageState<Units>('units_v1', 'metric');
+  const [currentCity, setCurrentCity] = useLocalStorageState<CurrentCity | null>(
+    'currentCity',
+    null,
+  );
+  const { weather, isLoading, error, handleSearch } = useWeatherSearch({
+    units,
+    initialQuery: currentCity?.name,
+  });
   const { savedLocations, saveLocation, removeLocation } = useSavedLocations();
+
+  useEffect(() => {
+    if (!weather) return;
+    setCurrentCity((prev) =>
+      prev && prev.latitude === weather.latitude && prev.longitude === weather.longitude
+        ? prev
+        : {
+            name: weather.cityName,
+            latitude: weather.latitude,
+            longitude: weather.longitude,
+            units,
+          },
+    );
+  }, [weather, setCurrentCity, units]);
 
   const isAlreadySaved = savedLocations.some(
     (location) =>
@@ -23,16 +43,15 @@ export function App() {
     <main>
       <h1>Weather Dashboard</h1>
       <SearchBar onSearch={handleSearch} units={units} setUnits={setUnits} isLoading={isLoading} />
-      {weather && !isLoading && (
-        <DisplayWeather
-          weather={weather}
-          units={units}
-          handleSaveLocation={() => saveLocation(weather, units)}
-          isSaved={isAlreadySaved}
-        />
-      )}
-      {error && <ErrorMessage message={error} />}
-      {isLoading && <Loader />}
+
+      <QueryResult
+        weather={weather}
+        isLoading={isLoading}
+        error={error}
+        isAlreadySaved={isAlreadySaved}
+        saveLocation={saveLocation}
+        units={units}
+      />
       <SavedLocations
         savedLocations={savedLocations}
         handleRemoveLocation={(id) => removeLocation(id)}

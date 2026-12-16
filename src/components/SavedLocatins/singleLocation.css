@@ -3,6 +3,14 @@
   padding: 10px;
 }
 
+.single-location__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
 .single-location button {
-  font-size: 14px;
+  font-size: 12px;
+  padding: 5px 10px;
 }

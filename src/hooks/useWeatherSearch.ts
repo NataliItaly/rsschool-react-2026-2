@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
 import executeWeatherSearch from '../api/executeWeatherSearch';
-import type { WeatherData } from '../types/types';
+import type { WeatherData, Units } from '../types/types';
 
-export function useWeatherSearch() {
-  const [searchQuery, setSearchQuery] = useState('');
+interface UseWeatherSearchOptions {
+  units: Units;
+  initialQuery?: string;
+}
+
+export function useWeatherSearch({ units, initialQuery }: UseWeatherSearchOptions) {
+  const [searchQuery, setSearchQuery] = useState(initialQuery?.trim() ?? '');
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -16,6 +21,7 @@ export function useWeatherSearch() {
     void executeWeatherSearch(
       searchQuery,
       controller.signal,
+      units,
       setWeather,
       setError,
       setIsLoading,
@@ -23,7 +29,7 @@ export function useWeatherSearch() {
     );
 
     return () => controller.abort();
-  }, [searchQuery]);
+  }, [searchQuery, units]);
 
   const handleSearch = (query: string) => {
     const trimmedQuery = query.trim();

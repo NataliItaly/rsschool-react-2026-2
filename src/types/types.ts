@@ -2,6 +2,13 @@ export type Units = 'metric' | 'imperial';
 
 export type Status = 'idle' | 'loading' | 'success' | 'error';
 
+export interface CurrentCity {
+  readonly name: string;
+  readonly latitude: number;
+  readonly longitude: number;
+  readonly units: Units;
+}
+
 export interface CachedWeather {
   readonly tempC: number;
   readonly windSpeed: number;
