@@ -1,0 +1,11 @@
+.error-test {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+}
+
+.error-test button {
+  background: #db0130;
+  border-color: #ca022d;
+}

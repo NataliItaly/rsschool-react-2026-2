@@ -135,3 +135,59 @@
 - **Decision & justification:** The implementation follows the student's choice that unrelated city refreshes should not cancel each other, while one location's request is isolated and cancellable.
 - **Concepts explained:** Keyed child components give each request its own effect lifecycle; `AbortController` plus an active flag prevents canceled or stale responses from dispatching updates.
 - **TODO:** Add focused tests for concurrent refreshes, cancellation, and failure handling after the testing strategy decision is recorded.
+
+## 2026-12-16 — Error Boundary placement
+
+- **Did:** Recorded the student's choice to place the Error Boundary around the whole application.
+- **Options considered:** Wrap the entire app versus wrap a narrower subtree. Criteria: which parts remain usable after a render failure and the desired scope of the fallback. Reading: `docs/README.md` → Error Boundary; `docs/TASK.md` → Feature 7.
+- **Decision & justification:** Declined — chose the whole application, but gave no reason. Justification still owed.
+- **Concepts explained:** A boundary catches render errors in its descendant tree; its placement determines which subtree is replaced by the fallback.
+- **TODO:** Decide the fallback message and recovery action, then decide how the test-trigger button will cause a descendant to throw and what should be logged.
+
+## 2026-12-16 — Refined Error Boundary placement
+
+- **Did:** Recorded the student's refinement: keep the app shell outside the boundary and show fallback for the main content if `DisplayWeather` or `SavedLocations` throws.
+- **Options considered:** A boundary around the whole application versus a narrower content subtree. Criteria: preserve access to surrounding interface after a render failure and limit fallback scope. Reading: `docs/README.md` → Error Boundary; `docs/TASK.md` → Feature 7.
+- **Decision & justification:** The student chose a narrower boundary so a failure in weather or saved locations replaces the main content without taking away the header/footer; navigation and remaining interface stay available as far as app state allows.
+- **Concepts explained:** Boundary scope follows its descendants; UI outside the boundary remains rendered when a descendant error is caught.
+- **TODO:** Decide the fallback message and recovery action, then decide how the test-trigger button will cause a descendant to throw and what should be logged. The current app has no separate Header or Footer components, so map the intended shell/content boundary to the existing UI during implementation.
+
+## 2026-12-16 — Error Boundary fallback and recovery
+
+- **Did:** Recorded the student's choices for the Error Boundary scope, user-facing fallback, and retry behavior.
+- **Options considered:** Keep the heading, search, and refresh-request components outside a boundary around `QueryResult` and `SavedLocations`, versus wrap a broader app subtree; show a concise nontechnical fallback versus exposing the exception message; provide a retry action that resets the boundary versus a static fallback. Criteria: preserve access to search, keep implementation details out of user-facing copy, and allow recovery. Reading: `docs/README.md` → Error Boundary; `docs/TASK.md` → Feature 7.
+- **Decision & justification:** The student chose to leave the heading, `SearchBar`, and `RefreshLocationRequest` outside, and wrap `QueryResult` plus `SavedLocations`, so users can search if displayed weather content fails. The fallback will say “Something went wrong”, “An unexpected error occurred while displaying weather information.”, and “You can try to reload this section.” with a “Try again” button; the message is understandable, avoids technical details, and scopes the problem to weather display. “Try again” will reset the boundary; `error.message` is for logging, not the user.
+- **Concepts explained:** Resetting boundary state allows React to render the failed subtree again; it does not itself guarantee that the underlying cause has been fixed.
+- **TODO:** Decide where the test-trigger button lives, how it causes a descendant render error, and what the boundary logs; then implement and test the Error Boundary.
+
+## 2026-12-16 — Error Boundary test trigger
+
+- **Did:** Recorded the student's decision to keep a test-error trigger outside the boundary while placing the component that throws during render inside it.
+- **Options considered:** Put the trigger and thrower together inside the boundary, so retry remounts them; or keep a trigger outside and pass its state to a throwing child inside, resetting both the boundary and trigger state on retry. Criteria: keep the test trigger available after fallback and ensure retry does not immediately throw again.
+- **Decision & justification:** The student chose an outside trigger and an inside thrower because the trigger should remain available after the boundary replaces its children, allowing another test after recovery. The throw occurs in the child's render, not in the click handler.
+- **Concepts explained:** With an outside trigger controlling `shouldThrow`, retry must also clear that flag; resetting only the boundary would render the child with `shouldThrow === true` and immediately show the fallback again.
+- **TODO:** Confirm the reset behavior and whether `componentDidCatch` should log both the `Error` and React component stack; then implement and test the Error Boundary.
+
+## 2026-12-16 — Error Boundary retry state
+
+- **Did:** Confirmed the student's decision that the Try again action resets both the boundary's `hasError` state and the external test-trigger `shouldThrow` state.
+- **Options considered:** Reset only the boundary versus reset both boundary and trigger states. Criteria: whether the child will throw again immediately when the boundary retries rendering.
+- **Decision & justification:** The student chose to reset both because `shouldThrow` remains true outside the boundary otherwise, causing the child to throw again as soon as the boundary renders it.
+- **Concepts explained:** Boundary recovery must also clear the external state that caused the render failure.
+- **TODO:** Decide whether logging should include only the `Error` or both the `Error` and React component stack (`ErrorInfo`); then implement and test the Error Boundary.
+
+## 2026-12-16 — Error Boundary logging
+
+- **Did:** Recorded the student's decision to log both the thrown `Error` and React `ErrorInfo` component stack.
+- **Options considered:** Log only the error object and JavaScript stack versus log the error together with `info.componentStack`. Criteria: distinguish the JavaScript throw location from the React component path through nested rendering.
+- **Decision & justification:** The student chose to log both because the component stack helps identify which nested React components were rendering when the error occurred.
+- **Concepts explained:** `componentDidCatch` receives both the thrown error and React's component-stack information; user-facing fallback text remains nontechnical.
+- **TODO:** Implement the agreed boundary scope, test trigger, fallback, retry reset, and logging, then validate behavior.
+
+## 2026-12-16 — Test trigger visibility
+
+- **Did:** Recorded the student's decision to keep the Error Boundary test button visible in production.
+- **Options considered:** Show the test trigger only in development versus keep it visible in all builds. Criteria: whether production users need the diagnostic/demo control and whether test-only UI should ship.
+- **Decision & justification:** The student chose to keep the button visible in production for the reviewer's convenience when verifying the Error Boundary behavior.
+- **Concepts explained:** A test-trigger control is useful for demonstrating the boundary but is not a required production user feature.
+- **TODO:** Revisit whether the trigger should be development-only after the student provides the rationale; separately finish fallback copy, readonly props, and behavior tests.
