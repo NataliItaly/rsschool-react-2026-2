@@ -7,7 +7,7 @@ interface UseWeatherSearchOptions {
   initialQuery?: string;
 }
 
-export function useWeatherSearch({ units, initialQuery }: UseWeatherSearchOptions) {
+export function useWeatherSearch({ initialQuery }: UseWeatherSearchOptions) {
   const [searchQuery, setSearchQuery] = useState(initialQuery?.trim() ?? '');
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -28,7 +28,7 @@ export function useWeatherSearch({ units, initialQuery }: UseWeatherSearchOption
     );
 
     return () => controller.abort();
-  }, [searchQuery, units]);
+  }, [searchQuery]);
 
   const handleSearch = (query: string) => {
     const trimmedQuery = query.trim();

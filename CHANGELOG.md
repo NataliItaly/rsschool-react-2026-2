@@ -103,3 +103,11 @@
 - **Decision & justification:** The student chose the add flow because the reducer should perform state changes while the add logic handles interaction rules; the reducer remains focused on explicit action transitions.
 - **Concepts explained:** Duplicate detection can be implemented at either boundary; guarding only the add flow is sufficient when all additions go through that flow, while reducer-level validation provides stronger protection if other dispatch paths are introduced.
 - **TODO:** Keep the reducer generic for now; revisit centralized uniqueness only if other code paths can dispatch `ADD`. The focused reducer test command now exits successfully in the project terminal.
+
+## 2026-12-16 — Persist saved locations
+
+- **Did:** Recorded the student's decision and connected `useSavedLocations` to `useLocalStorageReducer` with the `savedLocations_v1` key.
+- **Options considered:** A dedicated `useLocalStorageReducer` alongside `useLocalStorageState`, versus one generalized hook supporting both state-management mechanisms. Criteria: API simplicity, duplication, and testability of initialization and persistence. Reading: `docs/hooks.md` → Custom Hooks; `docs/TASK.md` → Feature 5.
+- **Decision & justification:** The student chose two specialized hooks because the current search state and saved-location collection use different React state mechanisms; retaining the existing state hook avoids unnecessary abstraction and preserves clear responsibility boundaries.
+- **Concepts explained:** The reducer hook can hydrate its initial state from storage and persist each subsequent reducer state, without changing the pure reducer.
+- **TODO:** Add focused persistence-hook tests after deciding the test strategy; no persistence-specific test exists yet.

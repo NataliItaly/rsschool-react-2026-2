@@ -1,9 +1,15 @@
-import { useReducer } from 'react';
 import { savedLocationsReducer } from '../reducers/savedLocationsReducer';
+import { useLocalStorageReducer } from '../reducers/useLocalStorageReducer';
 import type { SavedLocation, Units, WeatherData } from '../types/types';
 
+const initialSavedLocations: SavedLocation[] = [];
+
 export function useSavedLocations() {
-  const [savedLocations, dispatch] = useReducer(savedLocationsReducer, [] as SavedLocation[]);
+  const [savedLocations, dispatch] = useLocalStorageReducer(
+    'savedLocations_v1',
+    savedLocationsReducer,
+    initialSavedLocations,
+  );
 
   function saveLocation(weather: WeatherData, units: Units) {
     const alreadySaved = savedLocations.some(
