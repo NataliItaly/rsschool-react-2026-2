@@ -1,6 +1,7 @@
 import { savedLocationsReducer } from '../reducers/savedLocationsReducer';
 import { useLocalStorageReducer } from '../reducers/useLocalStorageReducer';
-import type { SavedLocation, Units, WeatherData } from '../types/types';
+import type { SavedLocation, Units, WeatherData, CachedWeather } from '../types/types';
+import { fetchWeatherByCoordinates } from '../api/api';
 
 const initialSavedLocations: SavedLocation[] = [];
 
@@ -10,6 +11,44 @@ export function useSavedLocations() {
     savedLocationsReducer,
     initialSavedLocations,
   );
+
+  async function refreshLocation(id: string) {
+    const location = savedLocations.find((item) => item.id === id);
+
+    if (!location) return;
+
+    dispatch({
+      type: 'FETCH_START',
+      payload: { id },
+    });
+
+    try {
+      const data = await fetchWeatherByCoordinates(location.latitude, location.longitude);
+
+      const weather: CachedWeather = {
+        tempC: data.temperature,
+        windSpeed: data.windSpeed,
+        code: data.weatherCode,
+        fetchedAt: Date.now(),
+      };
+
+      dispatch({
+        type: 'FETCH_SUCCESS',
+        payload: {
+          id,
+          weather,
+        },
+      });
+    } catch (err) {
+      dispatch({
+        type: 'FETCH_ERROR',
+        payload: {
+          id,
+          error: err instanceof Error ? err.message : 'Could not refresh weather data.',
+        },
+      });
+    }
+  }
 
   function saveLocation(weather: WeatherData, units: Units) {
     const alreadySaved = savedLocations.some(
@@ -51,5 +90,6 @@ export function useSavedLocations() {
     savedLocations,
     saveLocation,
     removeLocation,
+    refreshLocation,
   };
 }

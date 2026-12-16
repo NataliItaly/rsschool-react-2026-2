@@ -18,7 +18,7 @@ export function App() {
     units,
     initialQuery: currentCity?.name,
   });
-  const { savedLocations, saveLocation, removeLocation } = useSavedLocations();
+  const { savedLocations, saveLocation, removeLocation, refreshLocation } = useSavedLocations();
 
   useEffect(() => {
     if (!weather) return;
@@ -55,6 +55,7 @@ export function App() {
       <SavedLocations
         savedLocations={savedLocations}
         handleRemoveLocation={(id) => removeLocation(id)}
+        handleRefreshLocation={(id) => refreshLocation(id)}
       />
     </main>
   );

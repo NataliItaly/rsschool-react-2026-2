@@ -6,9 +6,14 @@ import './singleLocation.css';
 export interface SingleLocationProps {
   readonly location: SavedLocation;
   readonly handleRemoveLocation: (id: string) => void;
+  readonly handleRefreshLocation?: (id: string) => void;
 }
 
-export default function SingleLocation({ location, handleRemoveLocation }: SingleLocationProps) {
+export default function SingleLocation({
+  location,
+  handleRemoveLocation,
+  handleRefreshLocation,
+}: SingleLocationProps) {
   const { name, weather, status, error } = location;
 
   const temperature = weather && convertTemperature(weather.tempC, location.units);
@@ -35,7 +40,12 @@ export default function SingleLocation({ location, handleRemoveLocation }: Singl
         <Button onClick={() => handleRemoveLocation(location.id)} variant="tertiary">
           Remove
         </Button>
-        <Button variant="secondary">Refetch</Button>
+        <Button
+          onClick={() => handleRefreshLocation && handleRefreshLocation(location.id)}
+          variant="secondary"
+        >
+          Refetch
+        </Button>
       </div>
     </li>
   );

@@ -5,11 +5,13 @@ import './savedLocations.css';
 export interface SavedLocationsProps {
   readonly savedLocations: SavedLocation[];
   readonly handleRemoveLocation: (id: string) => void;
+  readonly handleRefreshLocation?: (id: string) => void;
 }
 
 export default function SavedLocations({
   savedLocations,
   handleRemoveLocation,
+  handleRefreshLocation,
 }: SavedLocationsProps) {
   return (
     <div className="saved-locations">
@@ -23,6 +25,7 @@ export default function SavedLocations({
               key={location.id}
               location={location}
               handleRemoveLocation={handleRemoveLocation}
+              handleRefreshLocation={handleRefreshLocation}
             />
           ))}
         </ul>
