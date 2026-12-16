@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { fetchWeatherByCoordinates } from '../api/api';
-import type { CachedWeather } from '../types/types';
-import type { RefreshRequest } from '../hooks/useSavedLocations';
+import { fetchWeatherByCoordinates } from '../../api/api';
+import type { CachedWeather } from '../../types/types';
+import type { RefreshRequest } from '../../hooks/useSavedLocations';
 
 interface RefreshLocationRequestProps {
   readonly request: RefreshRequest;
