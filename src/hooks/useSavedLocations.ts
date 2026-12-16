@@ -1,9 +1,16 @@
+import { useCallback, useRef, useState } from 'react';
 import { savedLocationsReducer } from '../reducers/savedLocationsReducer';
 import { useLocalStorageReducer } from '../reducers/useLocalStorageReducer';
-import type { SavedLocation, Units, WeatherData, CachedWeather } from '../types/types';
-import { fetchWeatherByCoordinates } from '../api/api';
+import type { CachedWeather, SavedLocation, Units, WeatherData } from '../types/types';
 
 const initialSavedLocations: SavedLocation[] = [];
+
+export interface RefreshRequest {
+  readonly id: string;
+  readonly requestId: string;
+  readonly latitude: number;
+  readonly longitude: number;
+}
 
 export function useSavedLocations() {
   const [savedLocations, dispatch] = useLocalStorageReducer(
@@ -11,43 +18,50 @@ export function useSavedLocations() {
     savedLocationsReducer,
     initialSavedLocations,
   );
+  const [refreshRequests, setRefreshRequests] = useState<RefreshRequest[]>([]);
+  const refreshingIds = useRef(new Set<string>());
 
-  async function refreshLocation(id: string) {
+  function refreshLocation(id: string) {
     const location = savedLocations.find((item) => item.id === id);
 
-    if (!location) return;
+    if (!location || refreshingIds.current.has(id)) return;
 
-    dispatch({
-      type: 'FETCH_START',
-      payload: { id },
-    });
+    refreshingIds.current.add(id);
+    setRefreshRequests((requests) => [
+      ...requests,
+      {
+        id,
+        requestId: crypto.randomUUID(),
+        latitude: location.latitude,
+        longitude: location.longitude,
+      },
+    ]);
+  }
 
-    try {
-      const data = await fetchWeatherByCoordinates(location.latitude, location.longitude);
+  const finishRefresh = useCallback((id: string, requestId: string) => {
+    refreshingIds.current.delete(id);
+    setRefreshRequests((requests) => requests.filter((request) => request.requestId !== requestId));
+  }, []);
 
-      const weather: CachedWeather = {
-        tempC: data.temperature,
-        windSpeed: data.windSpeed,
-        code: data.weatherCode,
-        fetchedAt: Date.now(),
-      };
+  const startRefresh = useCallback(
+    (id: string) => dispatch({ type: 'FETCH_START', payload: { id } }),
+    [dispatch],
+  );
 
-      dispatch({
-        type: 'FETCH_SUCCESS',
-        payload: {
-          id,
-          weather,
-        },
-      });
-    } catch (err) {
-      dispatch({
-        type: 'FETCH_ERROR',
-        payload: {
-          id,
-          error: err instanceof Error ? err.message : 'Could not refresh weather data.',
-        },
-      });
-    }
+  const succeedRefresh = useCallback(
+    (id: string, weather: CachedWeather) =>
+      dispatch({ type: 'FETCH_SUCCESS', payload: { id, weather } }),
+    [dispatch],
+  );
+
+  const failRefresh = useCallback(
+    (id: string, error: string) => dispatch({ type: 'FETCH_ERROR', payload: { id, error } }),
+    [dispatch],
+  );
+
+  function cancelRefresh(id: string) {
+    refreshingIds.current.delete(id);
+    setRefreshRequests((requests) => requests.filter((request) => request.id !== id));
   }
 
   function saveLocation(weather: WeatherData, units: Units) {
@@ -80,6 +94,7 @@ export function useSavedLocations() {
   }
 
   function removeLocation(id: string) {
+    cancelRefresh(id);
     dispatch({
       type: 'REMOVE',
       payload: { id },
@@ -91,5 +106,10 @@ export function useSavedLocations() {
     saveLocation,
     removeLocation,
     refreshLocation,
+    refreshRequests,
+    finishRefresh,
+    startRefresh,
+    succeedRefresh,
+    failRefresh,
   };
 }

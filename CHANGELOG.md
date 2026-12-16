@@ -111,3 +111,27 @@
 - **Decision & justification:** The student chose two specialized hooks because the current search state and saved-location collection use different React state mechanisms; retaining the existing state hook avoids unnecessary abstraction and preserves clear responsibility boundaries.
 - **Concepts explained:** The reducer hook can hydrate its initial state from storage and persist each subsequent reducer state, without changing the pure reducer.
 - **TODO:** Add focused persistence-hook tests after deciding the test strategy; no persistence-specific test exists yet.
+
+## 2026-12-16 — Refresh request lifecycle
+
+- **Did:** Recorded the student's plan to move saved-location refresh requests into a `useEffect`, using request state, `AbortController` cleanup, and reducer actions for loading/success/error.
+- **Options considered:** Call the API directly from `refreshLocation()` versus represent refresh intent as state consumed by an effect. Criteria: effect-managed side effects, cancellation, stale-response protection, and keeping cancellation errors out of the UI. Reading: `docs/hooks.md` → Basic Hooks (`useEffect`); `docs/TASK.md` → Feature 6.
+- **Decision & justification:** The student chose request state plus an effect because it gives the request a clear lifecycle and lets cleanup cancel an older request before its result can update the UI.
+- **Concepts explained:** The request identity can distinguish successive attempts, and an effect cleanup can abort the prior attempt.
+- **TODO:** Implement one independently cancellable effect per refresh request and prevent duplicate requests for the same location.
+
+## 2026-12-16 — Concurrent saved-location refreshes
+
+- **Did:** Recorded the student's decision to allow independent, concurrent refreshes for different saved locations while preventing a second in-flight refresh for the same location.
+- **Options considered:** A single active request versus independent request lifecycles per location. Criteria: avoid surprising cancellation across unrelated cities, support simultaneous user actions, and prevent duplicate work for one location. Reading: `docs/hooks.md` → Basic Hooks (`useEffect`); `docs/TASK.md` → Feature 6.
+- **Decision & justification:** The student chose parallel refreshes with independent cancellation because requesting an update for one city should not cancel an unrelated city's update; the Refetch control can be disabled while that city is loading.
+- **Concepts explained:** Each request needs its own effect cleanup/controller; keyed request components can isolate cleanup so adding or completing another request does not cancel in-flight work.
+- **TODO:** Add focused tests for concurrent refreshes, cancellation, and failure handling after the test strategy is selected.
+
+## 2026-12-16 — Independent refresh effects
+
+- **Did:** Replaced direct API calls in `useSavedLocations` with keyed `RefreshLocationRequest` effect components. Each request gets an `AbortController`; its cleanup aborts only that request. Added a per-location in-flight guard, cancellation when a saved location is removed, stale-result protection, and disabled the Refetch button while its location is loading.
+- **Options considered:** Followed the previously logged choices: independent parallel refreshes by location, no concurrent duplicate for the same location, and effect-driven request lifecycles with cancellation. Reading: `docs/hooks.md` → Basic Hooks (`useEffect`); `docs/TASK.md` → Features 4 and 6.
+- **Decision & justification:** The implementation follows the student's choice that unrelated city refreshes should not cancel each other, while one location's request is isolated and cancellable.
+- **Concepts explained:** Keyed child components give each request its own effect lifecycle; `AbortController` plus an active flag prevents canceled or stale responses from dispatching updates.
+- **TODO:** Add focused tests for concurrent refreshes, cancellation, and failure handling after the testing strategy decision is recorded.

@@ -41,8 +41,9 @@ export default function SingleLocation({
           Remove
         </Button>
         <Button
-          onClick={() => handleRefreshLocation && handleRefreshLocation(location.id)}
+          onClick={() => handleRefreshLocation?.(location.id)}
           variant="secondary"
+          disabled={status === 'loading'}
         >
           Refetch
         </Button>

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import SearchBar from './components/SearchBar/SearchBar';
 import QueryResult from './components/QueryResult/QueryResult';
 import SavedLocations from './components/SavedLocatins/SavedLocations';
+import RefreshLocationRequest from './components/RefreshLocationRequest';
 import type { Units, CurrentCity } from './types/types';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
 import { useSavedLocations } from './hooks/useSavedLocations';
@@ -18,12 +19,22 @@ export function App() {
     units,
     initialQuery: currentCity?.name,
   });
-  const { savedLocations, saveLocation, removeLocation, refreshLocation } = useSavedLocations();
+  const {
+    savedLocations,
+    saveLocation,
+    removeLocation,
+    refreshLocation,
+    refreshRequests,
+    finishRefresh,
+    startRefresh,
+    succeedRefresh,
+    failRefresh,
+  } = useSavedLocations();
 
   useEffect(() => {
     if (!weather) return;
     setCurrentCity((prev) =>
-      prev && prev.latitude === weather.latitude && prev.longitude === weather.longitude
+      prev?.latitude === weather.latitude && prev.longitude === weather.longitude
         ? prev
         : {
             name: weather.cityName,
@@ -41,6 +52,16 @@ export function App() {
 
   return (
     <main>
+      {refreshRequests.map((request) => (
+        <RefreshLocationRequest
+          key={request.requestId}
+          request={request}
+          onStart={startRefresh}
+          onSuccess={succeedRefresh}
+          onError={failRefresh}
+          onFinish={finishRefresh}
+        />
+      ))}
       <h1>Weather Dashboard</h1>
       <SearchBar onSearch={handleSearch} units={units} setUnits={setUnits} isLoading={isLoading} />
 
