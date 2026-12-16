@@ -1,10 +1,9 @@
 import { fetchWeatherByCity } from './api';
-import type { WeatherData, Units } from '../types/types';
+import type { WeatherData } from '../types/types';
 
 export default async function executeWeatherSearch(
   query: string,
   signal: AbortSignal,
-  units: Units,
   setWeather: React.Dispatch<React.SetStateAction<WeatherData | null>>,
   setError: React.Dispatch<React.SetStateAction<string>>,
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,

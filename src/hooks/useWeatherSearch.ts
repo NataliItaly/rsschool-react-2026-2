@@ -21,7 +21,6 @@ export function useWeatherSearch({ units, initialQuery }: UseWeatherSearchOption
     void executeWeatherSearch(
       searchQuery,
       controller.signal,
-      units,
       setWeather,
       setError,
       setIsLoading,
