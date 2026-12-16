@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import executeWeatherSearch from '../api/executeWeatherSearch';
 import { useWeatherSearch } from './useWeatherSearch';
