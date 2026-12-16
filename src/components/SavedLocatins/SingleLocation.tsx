@@ -11,7 +11,7 @@ export interface SingleLocationProps {
 export default function SingleLocation({ location, handleRemoveLocation }: SingleLocationProps) {
   const { name, weather, status, error } = location;
 
-  const temperature = weather && convertTemperature(weather.tempC, 'imperial');
+  const temperature = weather && convertTemperature(weather.tempC, location.units);
   const currentUnits = location.units === 'metric' ? '°C' : '°F';
   const windSpeed =
     weather &&
