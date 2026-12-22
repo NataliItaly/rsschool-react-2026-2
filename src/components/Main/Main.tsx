@@ -137,19 +137,19 @@ export default function Main() {
         {!loading && items.length > 0 && <CardList items={items} />}
 
         <Pagination prevPage={prevPage} page={page} nextPage={nextPage} hasNext={hasNext} />
-
-        {detailsOpen && (
-          <div className="item-details__wrapper">
-            <div className="item-details__inner">
-              <button className="item-details__close" onClick={closeDetails}>
-                ✕
-              </button>
-
-              <Outlet />
-            </div>
-          </div>
-        )}
       </div>
+
+      {detailsOpen && (
+        <div className="item-details__wrapper">
+          <div className="item-details__inner">
+            <button className="item-details__close" onClick={closeDetails}>
+              ✕
+            </button>
+
+            <Outlet />
+          </div>
+        </div>
+      )}
     </main>
   );
 }
