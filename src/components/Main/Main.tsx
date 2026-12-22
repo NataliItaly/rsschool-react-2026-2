@@ -15,7 +15,7 @@ export type PageState = {
 export default function Main() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Number(searchParams.get('page')) || 1;
-  const search = searchParams.get('search') ?? localStorage.getItem('search') ?? '';
+  const search = searchParams.get('search') ?? '';
 
   useEffect(() => {
     // Ensure page always exists in URL
