@@ -5,6 +5,7 @@ export default function About() {
   return (
     <div className="about">
       <div className="about__inner">
+        <h2 className="visually-hidden">About</h2>
         <p className="about__info">
           <span>This App is made by a student of</span>
           <span className="about__course">RS School&rsquo;s course</span>
