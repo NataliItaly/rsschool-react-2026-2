@@ -2,7 +2,7 @@ import React from 'react';
 import './search.css';
 
 type SearchProps = {
-  onSearch: (value: string) => void;
+  readonly onSearch: (value: string) => void;
 };
 
 type SearchState = {

@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import type { Character } from '../../api/api';
 import Search from '../Search/Search';
+import CardList from '../CardList/CardList';
+import fetchCharacters from '../../api/api';
 
 export type PageState = {
+  items: Character[];
   loading: boolean;
   error: string | null;
   hasNext: boolean;
@@ -10,16 +14,54 @@ export type PageState = {
 
 export default function Main() {
   const [searchParams, setSearchParams] = useSearchParams();
-
+  const page = Number(searchParams.get('page')) || 1;
   const search = searchParams.get('search') ?? localStorage.getItem('search') ?? '';
 
+  useEffect(() => {
+    // Ensure page always exists in URL
+    if (!searchParams.get('page')) {
+      const params = new URLSearchParams(searchParams);
+      params.set('page', '1');
+
+      setSearchParams(params, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
+
   const [pageState, setPageState] = useState<PageState>({
+    items: [],
     loading: false,
     error: null,
     hasNext: true,
   });
 
-  const { loading, error } = pageState;
+  const { items, loading, error } = pageState;
+
+  useEffect(() => {
+    async function loadData() {
+      setPageState((prev) => ({ ...prev, loading: true, error: null }));
+
+      try {
+        const data = await fetchCharacters(search, page);
+
+        setPageState((prev) => ({
+          ...prev,
+          items: data.results,
+          hasNext: data.info?.next !== null,
+          loading: false,
+        }));
+      } catch (e: unknown) {
+        console.error(e);
+
+        setPageState((prev) => ({
+          ...prev,
+          error: 'Failed to load data',
+          loading: false,
+        }));
+      }
+    }
+
+    void loadData();
+  }, [search, page]);
 
   function handleSearch(value: string) {
     const trimmed = value.trim();
@@ -48,6 +90,8 @@ export default function Main() {
         {loading && <p className="loading">Loading...</p>}
 
         {error && <p className="error">{error}</p>}
+
+        {items.length > 0 && <CardList items={items} />}
       </div>
     </main>
   );
