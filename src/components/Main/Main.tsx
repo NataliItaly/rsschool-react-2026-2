@@ -55,10 +55,14 @@ export default function Main() {
       try {
         const data = await fetchCharacters(search, page, controller.signal);
 
+        if (controller.signal.aborted) {
+          return;
+        }
+
         setPageState((prev) => ({
           ...prev,
           items: data.results,
-          hasNext: data.info?.next !== null,
+          hasNext: data.info?.next != null,
           loading: false,
         }));
       } catch (e: unknown) {
@@ -113,7 +117,7 @@ export default function Main() {
           <p className="nothing-found">Nothing was found</p>
         )}
 
-        {items.length > 0 && <CardList items={items} />}
+        {!loading && items.length > 0 && <CardList items={items} />}
 
         {detailsOpen && (
           <div className="item-details__wrapper">
