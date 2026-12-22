@@ -31,3 +31,11 @@
 - **Decision & justification:** The user chose to test cancellation and stale-response protection with independently controlled request responses. No separate justification was provided.
 - **Concepts explained:** Aborting an old request prevents its late response from overriding data belonging to the current search.
 - **TODO:** None for this test scenario.
+
+## 2026-12-22 — Pagination component and tests
+
+- **Did:** Added a pagination component showing the current page, disabling Prev on page 1 and Next when there is no next page, and invoking the supplied page callbacks. Added tests for page display, boundary disabled states, and both click callbacks.
+- **Options considered:** No alternative pagination designs were discussed in this step.
+- **Decision & justification:** The user chose to add and test a standalone pagination component; no separate design justification was provided.
+- **Concepts explained:** Pagination boundary state is represented through disabled controls, while page changes are delegated through callbacks.
+- **TODO:** None for the component behavior covered by these tests.
