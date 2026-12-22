@@ -47,11 +47,13 @@ export default function Main() {
   const { items, loading, error } = pageState;
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function loadData() {
       setPageState((prev) => ({ ...prev, loading: true, error: null }));
 
       try {
-        const data = await fetchCharacters(search, page);
+        const data = await fetchCharacters(search, page, controller.signal);
 
         setPageState((prev) => ({
           ...prev,
@@ -60,6 +62,10 @@ export default function Main() {
           loading: false,
         }));
       } catch (e: unknown) {
+        if (controller.signal.aborted) {
+          return;
+        }
+
         console.error(e);
 
         setPageState((prev) => ({
@@ -71,6 +77,8 @@ export default function Main() {
     }
 
     void loadData();
+
+    return () => controller.abort();
   }, [search, page]);
 
   function handleSearch(value: string) {
@@ -93,13 +101,17 @@ export default function Main() {
   }
 
   return (
-    <main className="main flex gap-4">
-      <div className={`main__inner ${detailsOpen && 'main__inner--half'}`}>
+    <main className="main">
+      <div className={`main__inner ${detailsOpen ? 'main__inner--half' : ''}`}>
         <Search onSearch={handleSearch} />
 
         {loading && <p className="loading">Loading...</p>}
 
         {error && <p className="error">{error}</p>}
+
+        {!loading && !error && pageState.items.length === 0 && (
+          <p className="nothing-found">Nothing was found</p>
+        )}
 
         {items.length > 0 && <CardList items={items} />}
 

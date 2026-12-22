@@ -9,16 +9,30 @@ export type Character = {
   gender: string;
 };
 
-export default async function fetchCharacters(search: string, page: number) {
+export default async function fetchCharacters(search: string, page: number, signal?: AbortSignal) {
   const query = new URLSearchParams();
 
-  if (search) {
-    query.append('name', search);
+  if (search.trim()) {
+    query.append('name', search.trim());
   }
 
   query.append('page', String(page));
 
-  const res = await fetch(`${BASE_URL}/character?${query.toString()}`);
+  const res = await fetch(`${BASE_URL}/character?${query.toString()}`, {
+    signal,
+  });
+
+  if (res.status === 404) {
+    return {
+      results: [],
+      info: {
+        next: null,
+        prev: null,
+        pages: 0,
+        count: 0,
+      },
+    };
+  }
 
   if (!res.ok) {
     throw new Error('API error');
