@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Outlet } from 'react-router-dom';
 import type { Character } from '../../api/api';
 import Search from '../Search/Search';
 import CardList from '../CardList/CardList';
 import fetchCharacters from '../../api/api';
+import './main.css';
 
 export type PageState = {
   items: Character[];
@@ -33,6 +34,15 @@ export default function Main() {
     error: null,
     hasNext: true,
   });
+
+  const detailsId = searchParams.get('details');
+  const detailsOpen = !!detailsId;
+
+  function closeDetails() {
+    const params = new URLSearchParams(searchParams);
+    params.delete('details');
+    setSearchParams(params);
+  }
 
   const { items, loading, error } = pageState;
 
@@ -84,7 +94,7 @@ export default function Main() {
 
   return (
     <main className="main flex gap-4">
-      <div className={`main__inner transition-all p-5`}>
+      <div className={`main__inner ${detailsOpen && 'main__inner--half'}`}>
         <Search onSearch={handleSearch} />
 
         {loading && <p className="loading">Loading...</p>}
@@ -92,6 +102,18 @@ export default function Main() {
         {error && <p className="error">{error}</p>}
 
         {items.length > 0 && <CardList items={items} />}
+
+        {detailsOpen && (
+          <div className="item-details__wrapper">
+            <div className="item-details__inner">
+              <button className="item-details__close" onClick={closeDetails}>
+                ✕
+              </button>
+
+              <Outlet />
+            </div>
+          </div>
+        )}
       </div>
     </main>
   );
