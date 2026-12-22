@@ -1,3 +1,5 @@
+import './card.css';
+
 export interface CardItem {
   id: string | number;
   name: string;
