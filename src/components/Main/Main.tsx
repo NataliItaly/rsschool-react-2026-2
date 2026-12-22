@@ -136,7 +136,9 @@ export default function Main() {
 
         {!loading && items.length > 0 && <CardList items={items} />}
 
-        <Pagination prevPage={prevPage} page={page} nextPage={nextPage} hasNext={hasNext} />
+        {!loading && !error && items.length > 0 && (
+          <Pagination prevPage={prevPage} page={page} nextPage={nextPage} hasNext={hasNext} />
+        )}
       </div>
 
       {detailsOpen && (
