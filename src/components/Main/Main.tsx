@@ -4,6 +4,7 @@ import type { Character } from '../../api/api';
 import Search from '../Search/Search';
 import CardList from '../CardList/CardList';
 import fetchCharacters from '../../api/api';
+import Pagination from '../Pagination/Pagination';
 import './main.css';
 
 export type PageState = {
@@ -44,7 +45,7 @@ export default function Main() {
     setSearchParams(params);
   }
 
-  const { items, loading, error } = pageState;
+  const { items, loading, error, hasNext } = pageState;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -104,6 +105,22 @@ export default function Main() {
     setSearchParams(params);
   }
 
+  function nextPage() {
+    if (!pageState.hasNext || pageState.loading) return;
+
+    const params = new URLSearchParams(searchParams);
+    params.set('page', String(page + 1));
+    setSearchParams(params);
+  }
+
+  function prevPage() {
+    if (page === 1 || pageState.loading) return;
+
+    const params = new URLSearchParams(searchParams);
+    params.set('page', String(page - 1));
+    setSearchParams(params);
+  }
+
   return (
     <main className="main">
       <div className={`main__inner ${detailsOpen ? 'main__inner--half' : ''}`}>
@@ -118,6 +135,8 @@ export default function Main() {
         )}
 
         {!loading && items.length > 0 && <CardList items={items} />}
+
+        <Pagination prevPage={prevPage} page={page} nextPage={nextPage} hasNext={hasNext} />
 
         {detailsOpen && (
           <div className="item-details__wrapper">
