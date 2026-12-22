@@ -23,3 +23,11 @@
 - **Decision & justification:** The user reported implementing these scenarios independently. No new design decision or justification was requested for this changelog entry.
 - **Concepts explained:** A handled 404 represents an empty result; an aborted request is cleanup for stale work, not a user-facing request failure.
 - **TODO:** None for the scenarios recorded here.
+
+## 2026-12-22 — Stale request behavior test
+
+- **Did:** Added a test verifying that changing the search aborts the first request and starts a second request; the second response displays Morty, and a later resolution of the first request with Rick does not replace the current result.
+- **Options considered:** No alternatives were discussed for this test in this step.
+- **Decision & justification:** The user chose to test cancellation and stale-response protection with independently controlled request responses. No separate justification was provided.
+- **Concepts explained:** Aborting an old request prevents its late response from overriding data belonging to the current search.
+- **TODO:** None for this test scenario.
