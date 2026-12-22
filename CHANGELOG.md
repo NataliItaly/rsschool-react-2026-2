@@ -15,3 +15,11 @@
 - **Decision & justification:** Chose React Router 7 Data mode because “Route Error Boundaries действительно полезны; Loaders позволяют централизовать загрузку данных; Это хорошая возможность изучить Data API React Router.”
 - **Concepts explained:** In Data mode, route loaders can provide data to routes before rendering, and route error boundaries handle route-related failures.
 - **TODO:** Decide URL schema for pagination, search, and selected details.
+
+## 2026-12-22 — Details view and request states
+
+- **Did:** Implemented opening character details from the list using the `details` URL query parameter and rendering the nested view through `Outlet`. The character list distinguishes successful results, an empty result (including handled 404 responses), and other request errors. Stale list requests are cancelled; cancellation is ignored as an error. The “Nothing was found” message appears only when loading has finished without an error and there are no results.
+- **Options considered:** This entry records the implemented behavior; no new implementation alternatives were compared in this step.
+- **Decision & justification:** The user reported implementing these scenarios independently. No new design decision or justification was requested for this changelog entry.
+- **Concepts explained:** A handled 404 represents an empty result; an aborted request is cleanup for stale work, not a user-facing request failure.
+- **TODO:** None for the scenarios recorded here.
