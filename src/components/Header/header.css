@@ -1,6 +1,10 @@
 .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 1rem;
   border-bottom: 1px solid #d1d5db;
+  position: relative;
 }
 
 .header__title {
@@ -10,6 +14,7 @@
   line-height: 2.5rem;
   font-weight: 700;
   text-shadow: 0 1px 1px rgba(236, 72, 153, 0.25);
+  margin: 0;
 }
 
 .header__link {

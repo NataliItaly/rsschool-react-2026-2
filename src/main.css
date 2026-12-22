@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 a {
   text-decoration: none;
 }
@@ -6,6 +10,7 @@ img {
   width: 100%;
 }
 
+body,
 p {
   margin: 0;
 }
@@ -15,4 +20,22 @@ p {
   text-align: center;
   font-weight: 600;
   color: #be185d;
+}
+
+.item-details__wrapper {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 50%;
+  min-height: 100vh;
+  padding-left: 24px;
+  overflow-y: auto;
+}
+
+.item-details__inner {
+  width: 100%;
+  height: fit-content;
+  border-radius: 15px;
+  background: #eee4e4;
+  padding: 20px;
 }
