@@ -14,10 +14,28 @@ export type PageState = {
   hasNext: boolean;
 };
 
+export function getValidPage(value: string | null): number {
+  const page = Number(value);
+
+  return Number.isInteger(page) && page > 0 ? page : 1;
+}
+
 export default function Main() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const page = Number(searchParams.get('page')) || 1;
+  const page = getValidPage(searchParams.get('page'));
   const search = searchParams.get('search') ?? '';
+
+  useEffect(() => {
+    const pageParam = searchParams.get('page');
+    const validPage = getValidPage(pageParam);
+
+    if (pageParam !== String(validPage)) {
+      const params = new URLSearchParams(searchParams);
+      params.set('page', String(validPage));
+
+      setSearchParams(params, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     // Ensure page always exists in URL
