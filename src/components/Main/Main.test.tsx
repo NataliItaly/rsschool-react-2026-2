@@ -60,7 +60,9 @@ function renderMain(initialEntry = '/') {
     <MemoryRouter initialEntries={[initialEntry]}>
       <LocationDisplay />
       <Routes>
-        <Route path="/" element={<Main />} />
+        <Route path="/" element={<Main />}>
+          <Route path="character/:id" element={<div>Character details</div>} />
+        </Route>
       </Routes>
     </MemoryRouter>,
   );

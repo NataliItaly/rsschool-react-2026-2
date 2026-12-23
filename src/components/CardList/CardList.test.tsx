@@ -23,7 +23,7 @@ describe('CardList component', () => {
       species: 'Human',
     },
   ];
-  test('renders list of cards', () => {
+  it('renders list of cards', () => {
     render(
       <MemoryRouter>
         <CardList items={mockItems} />
@@ -32,7 +32,7 @@ describe('CardList component', () => {
 
     expect(screen.getByText(/Rick Sanchez/i)).toBeInTheDocument();
   });
-  test('renders empty list without crashing', () => {
+  it('renders empty list without crashing', () => {
     render(
       <MemoryRouter>
         <CardList items={[]} />
@@ -41,7 +41,7 @@ describe('CardList component', () => {
 
     expect(screen.queryByText(/Rick Sanchez/i)).not.toBeInTheDocument();
   });
-  test('renders multiple cards', () => {
+  it('renders multiple cards', () => {
     const items = [
       { id: 1, name: 'Rick', image: '', gender: 'Male', species: 'Human' },
       { id: 2, name: 'Morty', image: '', gender: 'Male', species: 'Human' },
@@ -56,11 +56,11 @@ describe('CardList component', () => {
     expect(screen.getByText(/Rick/i)).toBeInTheDocument();
     expect(screen.getByText(/Morty/i)).toBeInTheDocument();
   });
-  test('navigates with details search param when card is clicked', async () => {
+  it('navigates with details search param when card is clicked', async () => {
     const user = userEvent.setup();
 
     render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/?page=2&search=Rick']}>
         <CardList items={mockItems} />
       </MemoryRouter>,
     );
@@ -68,8 +68,8 @@ describe('CardList component', () => {
     await user.click(screen.getByText(/Rick Sanchez/i));
 
     expect(mockNavigate).toHaveBeenCalledWith({
-      pathname: '/',
-      search: 'details=1',
+      pathname: '/character/1',
+      search: 'page=2&search=Rick',
     });
   });
 });

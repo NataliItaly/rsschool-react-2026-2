@@ -1,38 +1,34 @@
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { vi } from 'vitest';
 import ItemDetails from './ItemDetails';
 
 describe('ItemDetails component', () => {
+  function renderItemDetails(path = '/character/1') {
+    return render(
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path="/character/:id" element={<ItemDetails />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+  }
+
   beforeEach(() => {
     vi.restoreAllMocks();
   });
 
-  test('renders nothing when no details param exists', () => {
-    const { container } = render(
-      <MemoryRouter>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
-
-    expect(container).toBeEmptyDOMElement();
-  });
-
-  test('shows loading state', () => {
+  it('shows loading state', () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(
       () => new Promise(() => {}) as Promise<Response>,
     );
 
-    render(
-      <MemoryRouter initialEntries={['/?details=1']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/1');
 
     expect(screen.getByText(/Loading details/i)).toBeInTheDocument();
   });
 
-  test('renders fetched character details', async () => {
+  it('renders fetched character details', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => ({
         id: 1,
@@ -47,33 +43,26 @@ describe('ItemDetails component', () => {
       }),
     } as Response);
 
-    render(
-      <MemoryRouter initialEntries={['/?details=1']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/1');
 
     expect(await screen.findByText(/Rick Sanchez/i)).toBeInTheDocument();
 
     expect(screen.getByText(/Male/i)).toBeInTheDocument();
     expect(screen.getByText(/Human/i)).toBeInTheDocument();
     expect(screen.getByText(/Earth/i)).toBeInTheDocument();
+    expect(globalThis.fetch).toHaveBeenCalledWith('https://rickandmortyapi.com/api/character/1');
   });
 
-  test('shows "No character" when fetch returns null', async () => {
+  it('shows "No character" when fetch returns null', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => null,
     } as Response);
 
-    render(
-      <MemoryRouter initialEntries={['/?details=1']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/1');
 
     expect(await screen.findByText(/No character/i)).toBeInTheDocument();
   });
-  test('renders female gender style', async () => {
+  it('renders female gender style', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => ({
         id: 2,
@@ -88,17 +77,13 @@ describe('ItemDetails component', () => {
       }),
     } as Response);
 
-    render(
-      <MemoryRouter initialEntries={['/?details=2']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/2');
 
     const gender = await screen.findByText('Female');
 
     expect(gender).toHaveClass('item-details__gender--female');
   });
-  test('renders unknown gender style', async () => {
+  it('renders unknown gender style', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => ({
         id: 2,
@@ -113,17 +98,13 @@ describe('ItemDetails component', () => {
       }),
     } as Response);
 
-    render(
-      <MemoryRouter initialEntries={['/?details=2']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/2');
 
     const gender = await screen.findByText('some');
 
     expect(gender).toHaveClass('item-details__gender--other');
   });
-  test('renders human species style', async () => {
+  it('renders human species style', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => ({
         id: 2,
@@ -138,17 +119,13 @@ describe('ItemDetails component', () => {
       }),
     } as Response);
 
-    render(
-      <MemoryRouter initialEntries={['/?details=2']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/2');
 
     const species = await screen.findByText('Human');
 
     expect(species).toHaveClass('item-details__species--human');
   });
-  test('renders alien species style', async () => {
+  it('renders alien species style', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => ({
         id: 2,
@@ -163,17 +140,13 @@ describe('ItemDetails component', () => {
       }),
     } as Response);
 
-    render(
-      <MemoryRouter initialEntries={['/?details=2']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/2');
 
     const species = await screen.findByText('Alien');
 
     expect(species).toHaveClass('item-details__species--other-species');
   });
-  test('renders status style', async () => {
+  it('renders status style', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => ({
         id: 2,
@@ -188,17 +161,13 @@ describe('ItemDetails component', () => {
       }),
     } as Response);
 
-    render(
-      <MemoryRouter initialEntries={['/?details=2']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/2');
 
     const status = await screen.findByText('alive');
 
     expect(status).toHaveClass('item-details__status--alive');
   });
-  test('renders death status style', async () => {
+  it('renders death status style', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       json: async () => ({
         id: 2,
@@ -213,11 +182,7 @@ describe('ItemDetails component', () => {
       }),
     } as Response);
 
-    render(
-      <MemoryRouter initialEntries={['/?details=2']}>
-        <ItemDetails />
-      </MemoryRouter>,
-    );
+    renderItemDetails('/character/2');
 
     const status = await screen.findByText('death');
 
