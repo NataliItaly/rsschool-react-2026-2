@@ -134,7 +134,7 @@ export default function Main() {
           <p className="nothing-found">Nothing was found</p>
         )}
 
-        {!loading && items.length > 0 && <CardList items={items} />}
+        {!loading && !error && items.length > 0 && <CardList items={items} />}
 
         {!loading && !error && items.length > 0 && (
           <Pagination prevPage={prevPage} page={page} nextPage={nextPage} hasNext={hasNext} />
