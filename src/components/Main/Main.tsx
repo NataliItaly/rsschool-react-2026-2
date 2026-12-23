@@ -144,7 +144,11 @@ export default function Main() {
       {detailsOpen && (
         <div className="item-details__wrapper">
           <div className="item-details__inner">
-            <button className="item-details__close" onClick={closeDetails}>
+            <button
+              className="item-details__close"
+              onClick={closeDetails}
+              aria-label="Close details"
+            >
               ✕
             </button>
 
