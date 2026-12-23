@@ -47,3 +47,11 @@
 - **Decision & justification:** The student requested that test coverage be recorded. Unresolved (not the student's call) — E2E scope and test organization have not yet been discussed.
 - **Concepts explained:** Unit/component tests and E2E tests currently cover different levels; the existing E2E smoke test does not yet verify the task's key user journeys.
 - **TODO:** Decide and implement the Playwright journeys required by the task; verify the configured coverage thresholds by running the test suite with coverage.
+
+## 2026-12-23 — Playwright journey specs
+
+- **Did:** The student added Playwright specs for pagination, browser back/forward navigation, search and URL/history behavior, opening and closing character details, and an unknown-route 404 with return navigation. The earlier test inventory is superseded for E2E coverage; the specs were reviewed but not run in this step.
+- **Options considered:** The student implemented these journeys directly; alternatives for spec organization (shared helpers vs inline setup) were not discussed.
+- **Decision & justification:** The student chose to add these E2E journeys; a rationale for the scope and organization was not stated in this update.
+- **Concepts explained:** E2E tests check integrated, user-visible behavior across navigation and data loading; browser history assertions verify that URL-driven state is restored during back/forward navigation.
+- **TODO:** Run the Playwright suite against the built app and address any failures; consider removing the duplicated search-reload test in `navigation.spec.ts`.
