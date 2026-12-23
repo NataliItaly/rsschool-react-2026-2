@@ -39,3 +39,11 @@
 - **Decision & justification:** The user chose to add and test a standalone pagination component; no separate design justification was provided.
 - **Concepts explained:** Pagination boundary state is represented through disabled controls, while page changes are delegated through callbacks.
 - **TODO:** None for the component behavior covered by these tests.
+
+## 2026-12-23 — Test coverage snapshot
+
+- **Did:** Recorded the current test inventory: 13 Vitest/RTL test files (66 test cases) cover routing and 404 behavior, API outcomes and cancellation, search, cards, pagination, list loading/error/empty states, URL updates, request cancellation and stale responses, item details, and the About page. Playwright currently has one smoke test checking the app heading; it does not yet cover pagination, search, opening/closing details, or 404 journeys. This is a source review only; tests and coverage were not run.
+- **Options considered:** No test strategy alternatives were compared; this entry documents the existing coverage.
+- **Decision & justification:** The student requested that test coverage be recorded. Unresolved (not the student's call) — E2E scope and test organization have not yet been discussed.
+- **Concepts explained:** Unit/component tests and E2E tests currently cover different levels; the existing E2E smoke test does not yet verify the task's key user journeys.
+- **TODO:** Decide and implement the Playwright journeys required by the task; verify the configured coverage thresholds by running the test suite with coverage.
