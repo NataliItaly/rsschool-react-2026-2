@@ -69,6 +69,7 @@ function renderMain(initialEntry = '/') {
 describe('Main', () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    vi.mocked(fetchCharacters).mockResolvedValue(createResponse('Rick Sanchez'));
   });
 
   it('shows loading state while fetching characters', async () => {
@@ -283,4 +284,14 @@ describe('Main', () => {
 
     expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
   });
+  it.each(['-1', 'abc', '0', '1.5'])(
+    'normalizes invalid page "%s" to page=1 in URL',
+    async (invalidPage) => {
+      renderMain(`/?page=${invalidPage}`);
+
+      await waitFor(() => {
+        expect(screen.getByTestId('location')).toHaveTextContent('?page=1');
+      });
+    },
+  );
 });
