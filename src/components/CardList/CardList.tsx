@@ -11,12 +11,9 @@ export default function CardList({ items }: CardListProps) {
   const [searchParams] = useSearchParams();
 
   function openDetails(id: string | number) {
-    const params = new URLSearchParams(searchParams);
-    params.set('details', String(id));
-    console.log(params);
     navigate({
-      pathname: '/',
-      search: params.toString(),
+      pathname: `/character/${id}`,
+      search: searchParams.toString(),
     });
   }
 

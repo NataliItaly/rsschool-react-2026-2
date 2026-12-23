@@ -15,7 +15,7 @@ export const router = createBrowserRouter([
         element: <Main />,
         children: [
           {
-            index: true,
+            path: 'character/:id',
             element: <ItemDetails />,
           },
         ],

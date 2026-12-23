@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams, Outlet } from 'react-router-dom';
+import { useSearchParams, Outlet, useMatch, useNavigate } from 'react-router-dom';
 import type { Character } from '../../api/api';
 import Search from '../Search/Search';
 import CardList from '../CardList/CardList';
@@ -24,6 +24,7 @@ export default function Main() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = getValidPage(searchParams.get('page'));
   const search = searchParams.get('search') ?? '';
+  const navigate = useNavigate();
 
   useEffect(() => {
     const pageParam = searchParams.get('page');
@@ -54,13 +55,10 @@ export default function Main() {
     hasNext: true,
   });
 
-  const detailsId = searchParams.get('details');
-  const detailsOpen = !!detailsId;
+  const detailsOpen = Boolean(useMatch('/character/:id'));
 
   function closeDetails() {
-    const params = new URLSearchParams(searchParams);
-    params.delete('details');
-    setSearchParams(params);
+    navigate({ pathname: '/', search: searchParams.toString() });
   }
 
   const { items, loading, error, hasNext } = pageState;

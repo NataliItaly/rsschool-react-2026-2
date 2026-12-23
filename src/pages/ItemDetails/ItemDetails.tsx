@@ -1,18 +1,15 @@
-import React from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
 import type { CardItem } from '../../components/Card/Card';
 import './itemDetails.css';
 
 export default function ItemDetails() {
-  const [searchParams] = useSearchParams();
+  const { id } = useParams<{ id: string }>();
+  console.log('id', id);
+  const [character, setCharacter] = useState<CardItem | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  const id = searchParams.get('details');
-  const [character, setCharacter] = React.useState<CardItem | null>(null);
-  const [loading, setLoading] = React.useState(false);
-
-  React.useEffect(() => {
-    if (!id) return;
-
+  useEffect(() => {
     async function load() {
       setLoading(true);
 
