@@ -3,17 +3,17 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { vi } from 'vitest';
 import ItemDetails from './ItemDetails';
 
-describe('ItemDetails component', () => {
-  function renderItemDetails(path = '/character/1') {
-    return render(
-      <MemoryRouter initialEntries={[path]}>
-        <Routes>
-          <Route path="/character/:id" element={<ItemDetails />} />
-        </Routes>
-      </MemoryRouter>,
-    );
-  }
+function renderItemDetails(path = '/character/1') {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <Routes>
+        <Route path="/character/:id" element={<ItemDetails />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
 
+describe('ItemDetails component', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
   });
@@ -25,7 +25,7 @@ describe('ItemDetails component', () => {
 
     renderItemDetails('/character/1');
 
-    expect(screen.getByText(/Loading details/i)).toBeInTheDocument();
+    expect(screen.getByText(/Loading details/iu)).toBeInTheDocument();
   });
 
   it('renders fetched character details', async () => {
@@ -45,11 +45,11 @@ describe('ItemDetails component', () => {
 
     renderItemDetails('/character/1');
 
-    expect(await screen.findByText(/Rick Sanchez/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Rick Sanchez/iu)).toBeInTheDocument();
 
-    expect(screen.getByText(/Male/i)).toBeInTheDocument();
-    expect(screen.getByText(/Human/i)).toBeInTheDocument();
-    expect(screen.getByText(/Earth/i)).toBeInTheDocument();
+    expect(screen.getByText(/Male/iu)).toBeInTheDocument();
+    expect(screen.getByText(/Human/iu)).toBeInTheDocument();
+    expect(screen.getByText(/Earth/iu)).toBeInTheDocument();
     expect(globalThis.fetch).toHaveBeenCalledWith('https://rickandmortyapi.com/api/character/1');
   });
 
@@ -60,7 +60,7 @@ describe('ItemDetails component', () => {
 
     renderItemDetails('/character/1');
 
-    expect(await screen.findByText(/No character/i)).toBeInTheDocument();
+    expect(await screen.findByText(/No character/iu)).toBeInTheDocument();
   });
   it('renders female gender style', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({

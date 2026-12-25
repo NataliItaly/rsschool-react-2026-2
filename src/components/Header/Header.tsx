@@ -8,6 +8,9 @@ export default function Header() {
       <Link className="header__link" to="/about">
         About
       </Link>
+      <Link className="header__link" to="/contacts">
+        Contacts
+      </Link>
     </header>
   );
 }

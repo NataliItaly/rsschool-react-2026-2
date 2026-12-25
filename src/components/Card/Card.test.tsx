@@ -13,7 +13,7 @@ describe('Card component', () => {
   test('renders character name', () => {
     render(<Card item={mockItem} />);
 
-    expect(screen.getByText(/Rick Sanchez/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rick Sanchez/iu)).toBeInTheDocument();
   });
 
   test('renders character image', () => {
@@ -40,7 +40,7 @@ describe('Card component', () => {
   test('renders gender', () => {
     render(<Card item={mockItem} />);
 
-    expect(screen.getByText(/Male/i)).toBeInTheDocument();
+    expect(screen.getByText(/Male/iu)).toBeInTheDocument();
   });
 
   test('renders male gender in blue color', () => {
@@ -80,7 +80,7 @@ describe('Card component', () => {
   test('renders species', () => {
     render(<Card item={mockItem} />);
 
-    expect(screen.getByText(/Human/i)).toBeInTheDocument();
+    expect(screen.getByText(/Human/iu)).toBeInTheDocument();
   });
 
   test('renders Human species with violet color', () => {

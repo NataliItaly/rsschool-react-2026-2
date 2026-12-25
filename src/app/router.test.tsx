@@ -65,12 +65,12 @@ describe('App routing', () => {
   it('renders About page', () => {
     renderWithRouter('/about');
 
-    expect(screen.getByRole('heading', { name: /about/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /about/iu })).toBeInTheDocument();
   });
 
   it('renders NotFound for unknown routes', () => {
     renderWithRouter('/unknown-route');
 
-    expect(screen.getByText(/not found/i)).toBeInTheDocument();
+    expect(screen.getByText(/not found/iu)).toBeInTheDocument();
   });
 });

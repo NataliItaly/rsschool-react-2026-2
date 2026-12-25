@@ -4,6 +4,7 @@ import Main from '../components/Main/Main';
 import About from '../pages/About/About';
 import NotFound from '../pages/NotFound/NotFound';
 import ItemDetails from '../pages/ItemDetails/ItemDetails';
+import Contacts from '../pages/Contacs/Contacts';
 
 export const router = createBrowserRouter([
   {
@@ -20,14 +21,18 @@ export const router = createBrowserRouter([
           },
         ],
       },
+      {
+        path: '/about',
+        element: <About />,
+      },
+      {
+        path: '*',
+        element: <NotFound />,
+      },
+      {
+        path: '/contacts',
+        element: <Contacts />,
+      },
     ],
-  },
-  {
-    path: '/about',
-    element: <About />,
-  },
-  {
-    path: '*',
-    element: <NotFound />,
   },
 ]);

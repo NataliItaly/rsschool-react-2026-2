@@ -30,7 +30,7 @@ describe('CardList component', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/Rick Sanchez/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rick Sanchez/iu)).toBeInTheDocument();
   });
   it('renders empty list without crashing', () => {
     render(
@@ -39,7 +39,7 @@ describe('CardList component', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.queryByText(/Rick Sanchez/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Rick Sanchez/iu)).not.toBeInTheDocument();
   });
   it('renders multiple cards', () => {
     const items = [
@@ -53,8 +53,8 @@ describe('CardList component', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/Rick/i)).toBeInTheDocument();
-    expect(screen.getByText(/Morty/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rick/iu)).toBeInTheDocument();
+    expect(screen.getByText(/Morty/iu)).toBeInTheDocument();
   });
   it('navigates with details search param when card is clicked', async () => {
     const user = userEvent.setup();
@@ -65,7 +65,7 @@ describe('CardList component', () => {
       </MemoryRouter>,
     );
 
-    await user.click(screen.getByText(/Rick Sanchez/i));
+    await user.click(screen.getByText(/Rick Sanchez/iu));
 
     expect(mockNavigate).toHaveBeenCalledWith({
       pathname: '/character/1',

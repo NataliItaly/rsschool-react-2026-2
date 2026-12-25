@@ -5,19 +5,24 @@ import Search from './Search';
 describe('Search component', () => {
   test('renders Search button', () => {
     const mockOnSearch = vi.fn();
-    render(<Search onSearch={mockOnSearch} />);
+    render(<Search value="" onSearch={mockOnSearch} />);
 
     const button = screen.getByRole('button');
     expect(button).toHaveTextContent('Search');
   });
   test('renders Search input', () => {
     const mockOnSearch = vi.fn();
-    render(<Search onSearch={mockOnSearch} />);
+    render(<Search value="" onSearch={mockOnSearch} />);
 
     expect(screen.getByRole('textbox')).toBeInTheDocument();
   });
+  test('restores input value from prop', () => {
+    render(<Search value="Morty" onSearch={() => {}} />);
+
+    expect(screen.getByRole('textbox')).toHaveValue('Morty');
+  });
   test('updates input value on change', () => {
-    render(<Search onSearch={() => {}} />);
+    render(<Search value="" onSearch={() => {}} />);
 
     const input = screen.getByRole('textbox');
 
@@ -30,7 +35,7 @@ describe('Search component', () => {
   test('calls onSearch when button clicked', () => {
     const mockOnSearch = vi.fn();
 
-    render(<Search onSearch={mockOnSearch} />);
+    render(<Search value="" onSearch={mockOnSearch} />);
 
     const input = screen.getByRole('textbox');
     const button = screen.getByRole('button');
@@ -46,7 +51,7 @@ describe('Search component', () => {
   test('trims input before search', () => {
     const mockOnSearch = vi.fn();
 
-    render(<Search onSearch={mockOnSearch} />);
+    render(<Search value="" onSearch={mockOnSearch} />);
 
     const input = screen.getByRole('textbox');
     const button = screen.getByRole('button');
@@ -62,7 +67,7 @@ describe('Search component', () => {
   test('does not call onSearch if same value repeated', () => {
     const mockOnSearch = vi.fn();
 
-    render(<Search onSearch={mockOnSearch} />);
+    render(<Search value="" onSearch={mockOnSearch} />);
 
     const input = screen.getByRole('textbox');
     const button = screen.getByRole('button');

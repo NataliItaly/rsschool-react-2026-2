@@ -10,7 +10,7 @@ describe('Header component', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/Rick and Morty App/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rick and Morty App/iu)).toBeInTheDocument();
   });
   it('renders Header component', () => {
     render(

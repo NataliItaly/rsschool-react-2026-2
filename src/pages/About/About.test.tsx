@@ -10,9 +10,9 @@ describe('About page', () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(/This App is made by a student of/i)).toBeInTheDocument();
-    expect(screen.getByText(/React 2026 Q2/i)).toBeInTheDocument();
-    expect(screen.getByText(/Back to Main/i)).toBeInTheDocument();
+    expect(screen.getByText(/This App is made by a student of/iu)).toBeInTheDocument();
+    expect(screen.getByText(/React 2026 Q2/iu)).toBeInTheDocument();
+    expect(screen.getByText(/Back to Main/iu)).toBeInTheDocument();
   });
 
   test('renders course link', () => {
@@ -31,8 +31,8 @@ describe('About page', () => {
         <About />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('link', { name: /Back to Main/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /React 2026 Q2/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Back to Main/iu })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /React 2026 Q2/iu })).toBeInTheDocument();
   });
 
   test('renders GitHub logo image', () => {
@@ -42,7 +42,7 @@ describe('About page', () => {
       </MemoryRouter>,
     );
     const image = screen.getByRole('img', {
-      name: /github profile/i,
+      name: /github profile/iu,
     });
     expect(image).toHaveAttribute('src', '/github.svg');
     expect(image).toHaveAttribute('alt', 'GitHub Profile');
@@ -55,7 +55,7 @@ describe('About page', () => {
       </MemoryRouter>,
     );
     const image = screen.getByRole('img', {
-      name: /RS School logo/i,
+      name: /RS School logo/iu,
     });
     expect(image).toHaveAttribute('src', '/rss-logo.svg');
     expect(image).toHaveAttribute('alt', 'RS School logo');

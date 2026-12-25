@@ -1,7 +1,9 @@
 import React from 'react';
+import { useState } from 'react';
 import './search.css';
 
 type SearchProps = {
+  readonly value: string;
   readonly onSearch: (value: string) => void;
 };
 
@@ -10,11 +12,24 @@ type SearchState = {
   lastSearch: string;
 };
 
-export default function Search({ onSearch }: SearchProps) {
-  const [searchState, setSearchState] = React.useState<SearchState>({
-    value: '',
-    lastSearch: '',
+export default function Search({ value, onSearch }: SearchProps) {
+  const [searchState, setSearchState] = useState<SearchState>({
+    value,
+    lastSearch: value,
   });
+
+  /* React.useEffect(() => {
+    setSearchState({
+      value,
+      lastSearch: value,
+    });
+  }, [value]); */
+  if (value !== searchState.lastSearch) {
+    setSearchState({
+      value,
+      lastSearch: value,
+    });
+  }
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>): void {
     setSearchState((prev) => ({ ...prev, value: e.target.value }));

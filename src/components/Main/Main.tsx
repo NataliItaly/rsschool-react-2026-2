@@ -79,7 +79,7 @@ export default function Main() {
         setPageState((prev) => ({
           ...prev,
           items: data.results,
-          hasNext: data.info?.next != null,
+          hasNext: data.info?.next !== null && data.info?.next !== undefined,
           loading: false,
         }));
       } catch (e: unknown) {
@@ -140,7 +140,7 @@ export default function Main() {
   return (
     <main className="main">
       <div className={`main__inner ${detailsOpen ? 'main__inner--half' : ''}`}>
-        <Search onSearch={handleSearch} />
+        <Search value={search} onSearch={handleSearch} />
 
         {loading && <p className="loading">Loading...</p>}
 
