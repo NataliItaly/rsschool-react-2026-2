@@ -34,7 +34,7 @@ p {
 
 .item-details__wrapper {
   position: fixed;
-  top: 0;
+  top: 76px;
   right: 0;
   width: 50%;
   min-height: 100vh;
