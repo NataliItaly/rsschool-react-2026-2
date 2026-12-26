@@ -2,6 +2,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 30px;
   padding: 1rem;
   border-bottom: 1px solid #d1d5db;
   position: relative;
@@ -24,4 +25,13 @@
   color: #fff;
   border-radius: 10px;
   text-decoration: none;
+  transition: 0.4s;
+}
+
+.header__link:hover {
+  background: #493fd3;
+}
+
+.header__link--about {
+  margin-left: auto;
 }
