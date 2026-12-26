@@ -109,7 +109,6 @@ export default function Main() {
 
     if (value) {
       params.set('search', value);
-      //setPageState((prev) => ({ ...prev, loading: true }));
     } else {
       params.delete('search');
     }
