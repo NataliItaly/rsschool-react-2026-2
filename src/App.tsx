@@ -6,15 +6,25 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
+
+import CardsList from './components/CardsList/CardsList';
+import useProducts from './hooks/useProducts';
+
 export function App() {
+  const { products, isLoading, error } = useProducts();
+
+  if (isLoading) {
+    return <p>Loading products...</p>;
+  }
+
+  if (error) {
+    return <p>Error: {error}</p>;
+  }
+
   return (
     <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Fake Store</h1>
+      <CardsList products={products} />
     </main>
   );
 }
