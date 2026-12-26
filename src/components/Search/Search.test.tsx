@@ -3,13 +3,6 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import Search from './Search';
 
 describe('Search component', () => {
-  test('renders Search button', () => {
-    const mockOnSearch = vi.fn();
-    render(<Search value="" onSearch={mockOnSearch} />);
-
-    const button = screen.getByRole('button');
-    expect(button).toHaveTextContent('Search');
-  });
   test('renders Search input', () => {
     const mockOnSearch = vi.fn();
     render(<Search value="" onSearch={mockOnSearch} />);
@@ -21,62 +14,40 @@ describe('Search component', () => {
 
     expect(screen.getByRole('textbox')).toHaveValue('Morty');
   });
-  test('updates input value on change', () => {
-    render(<Search value="" onSearch={() => {}} />);
+  test('calls onSearch when input changes', () => {
+    const mockOnSearch = vi.fn();
 
-    const input = screen.getByRole('textbox');
+    render(<Search value="" onSearch={mockOnSearch} />);
 
-    fireEvent.change(input, {
+    fireEvent.change(screen.getByRole('textbox'), {
       target: { value: 'Rick' },
     });
 
-    expect(input).toHaveValue('Rick');
-  });
-  test('calls onSearch when button clicked', () => {
-    const mockOnSearch = vi.fn();
-
-    render(<Search value="" onSearch={mockOnSearch} />);
-
-    const input = screen.getByRole('textbox');
-    const button = screen.getByRole('button');
-
-    fireEvent.change(input, {
-      target: { value: 'Rick' },
-    });
-
-    fireEvent.click(button);
-
     expect(mockOnSearch).toHaveBeenCalledWith('Rick');
   });
-  test('trims input before search', () => {
+
+  test('passes the exact input value, including spaces', () => {
     const mockOnSearch = vi.fn();
 
     render(<Search value="" onSearch={mockOnSearch} />);
 
-    const input = screen.getByRole('textbox');
-    const button = screen.getByRole('button');
-
-    fireEvent.change(input, {
-      target: { value: '  Rick  ' },
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: 'Rick Smith' },
     });
 
-    fireEvent.click(button);
-
-    expect(mockOnSearch).toHaveBeenCalledWith('Rick');
+    expect(mockOnSearch).toHaveBeenCalledWith('Rick Smith');
   });
-  test('does not call onSearch if same value repeated', () => {
+
+  test('does not manage input value internally', () => {
     const mockOnSearch = vi.fn();
 
-    render(<Search value="" onSearch={mockOnSearch} />);
+    render(<Search value="Rick" onSearch={mockOnSearch} />);
 
-    const input = screen.getByRole('textbox');
-    const button = screen.getByRole('button');
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: 'Morty' },
+    });
 
-    fireEvent.change(input, { target: { value: 'Rick' } });
-    fireEvent.click(button);
-
-    fireEvent.click(button);
-
-    expect(mockOnSearch).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('textbox')).toHaveValue('Rick');
+    expect(mockOnSearch).toHaveBeenCalledWith('Morty');
   });
 });

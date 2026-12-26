@@ -103,22 +103,19 @@ export default function Main() {
   }, [search, page]);
 
   function handleSearch(value: string) {
-    const trimmed = value.trim();
-
-    if (trimmed === search) return;
+    if (value === search) return;
 
     const params = new URLSearchParams(searchParams);
 
-    if (trimmed) {
-      params.set('search', trimmed);
-      setPageState((prev) => ({ ...prev, loading: true }));
+    if (value) {
+      params.set('search', value);
     } else {
       params.delete('search');
     }
 
     params.set('page', '1');
 
-    setSearchParams(params);
+    setSearchParams(params, { replace: true });
   }
 
   function nextPage() {
