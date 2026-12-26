@@ -50,15 +50,4 @@ describe('Search component', () => {
     expect(screen.getByRole('textbox')).toHaveValue('Rick');
     expect(mockOnSearch).toHaveBeenCalledWith('Morty');
   });
-  /* test('updates input value on change', () => {
-    render(<Search value='' onSearch={() => {}} />);
-
-    const input = screen.getByRole('textbox');
-
-    fireEvent.change(input, {
-      target: { value: 'Rick' },
-    });
-
-    expect(input).toHaveValue('Rick');
-  }); */
 });
