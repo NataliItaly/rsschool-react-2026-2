@@ -55,3 +55,19 @@
 - **Decision & justification:** The student chose to add these E2E journeys; a rationale for the scope and organization was not stated in this update.
 - **Concepts explained:** E2E tests check integrated, user-visible behavior across navigation and data loading; browser history assertions verify that URL-driven state is restored during back/forward navigation.
 - **TODO:** Run the Playwright suite against the built app and address any failures; consider removing the duplicated search-reload test in `navigation.spec.ts`.
+
+## 2026-12-24 — URL schema for character details
+
+- **Did:** Recorded the URL schema decision: character details use `/character/:id`, with list pagination and search preserved as query parameters.
+- **Options considered:** Keep selected details in a query parameter (`?details=...`) or represent the selected character as a dynamic route (`/character/:id`), while retaining `page` and `search` query parameters. Criteria: resource identity, shareable URLs, browser history, and preserving list state. Reading: `docs/router.md` → URL values, `useSearchParams`, and `useParams`.
+- **Decision & justification:** Chose `/character/:id?page=...&search=...` because the character is its own resource, while `page` and `search` belong to list state; preserving those parameters supports returning to the same list and sharing/directly opening a character URL.
+- **Concepts explained:** Path parameters identify the selected resource; query parameters preserve list state across nested navigation.
+- **TODO:** Complete URL-synchronization tests for search restoration and detail open/close behavior.
+
+## 2026-12-24 — Search input state ownership
+
+- **Did:** Recorded the choice to pass the applied search value from `Main` to `Search`, while `Search` keeps local text for edits not yet submitted. The implementation is now present: `Main` passes `search` as `value`, and `Search` initializes and synchronizes its local draft from that prop.
+- **Options considered:** Have `Main` pass the applied value as a prop, or have `Search` read the URL directly. Criteria: source of truth for applied search, separation from router APIs, preserving unsubmitted edits, and unit-testability. Reading: `docs/router.md` → Hooks (`useSearchParams`).
+- **Decision & justification:** Chose the prop-based approach because `Main` already owns URL state, pagination, and fetching; it keeps routing in `Main`, reduces `Search`'s router coupling, and supports testing the input by passing a value.
+- **Concepts explained:** Applied search state comes from the URL; an unsubmitted draft may remain local to the search control.
+- **TODO:** Update Search unit tests to provide the required `value` prop and cover prop-driven restoration. Add an E2E test for search restoration after reload/navigation. Validation: Vitest passes (69 tests) but reports an uncontrolled-to-controlled input warning because existing Search tests omit `value`; `pnpm build` fails on those six missing-prop type errors; Oxlint flags the synchronous `setState` inside the prop-sync effect for review.
