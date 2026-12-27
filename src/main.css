@@ -4,3 +4,11 @@
   list-style: none;
   text-decoration: none;
 }
+
+h1 {
+  color: #008e4c;
+}
+
+header {
+  padding: 20px;
+}

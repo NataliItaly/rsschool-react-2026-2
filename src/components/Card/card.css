@@ -1,0 +1,37 @@
+.card {
+  transition: 0.4s ease-in;
+}
+
+.card__title {
+  font-size: 20px;
+}
+
+.card__price {
+  font-size: 28px;
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.card__img {
+  height: 300px;
+  object-fit: contain;
+  order: -1;
+}
+
+.card__btn {
+  padding: 7px 15px;
+  background: #00af5e;
+  border: none;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(5px);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover .card__btn,
+.card__btn:hover {
+  background: #02ce6f;
+}

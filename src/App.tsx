@@ -8,12 +8,16 @@
  */
 
 import { Main } from './components/Main/Main';
+import Cart from './components/Cart/Cart';
 
 export function App() {
   return (
-    <main>
-      <h1>Fake Store</h1>
+    <>
+      <header>
+        <h1>Fake Store</h1>
+      </header>
+      <Cart />
       <Main />
-    </main>
+    </>
   );
 }
