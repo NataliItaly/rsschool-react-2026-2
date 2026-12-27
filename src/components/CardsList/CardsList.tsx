@@ -1,5 +1,6 @@
 import Card from '../Card/Card';
 import type { Product } from '../../types/product';
+import './cardList.css';
 
 export interface CardsListProps {
   products: Product[];

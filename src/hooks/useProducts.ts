@@ -16,6 +16,7 @@ export default function useProducts() {
         setError(null);
 
         const data = await fetchProducts(controller.signal);
+        console.log(data);
         setProducts(data);
       } catch (error: unknown) {
         if (error instanceof Error && error.name !== 'AbortError') {

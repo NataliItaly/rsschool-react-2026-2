@@ -1,0 +1,31 @@
+.list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 30px;
+  background: #cac8c8;
+}
+
+.list__item {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.list__title {
+  font-size: 22px;
+}
+
+.list__price {
+  font-size: 28px;
+}
+
+.list__img {
+  height: 300px;
+  object-fit: contain;
+  order: -1;
+}
