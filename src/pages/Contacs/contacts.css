@@ -1,0 +1,25 @@
+.contacts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
+  padding-top: 50px;
+}
+
+.contacts__title {
+  color: #be185d;
+  font-weight: 800;
+  font-size: 36px;
+  margin: 0;
+}
+
+.contacts__link {
+  font-size: 22px;
+  font-weight: 600;
+  transition: 0.4s;
+}
+
+.contacts__link:hover {
+  opacity: 0.7;
+}

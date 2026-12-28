@@ -1,0 +1,70 @@
+.item-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.item-details__title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #be185d;
+  margin-top: 0;
+}
+
+.item-details__img {
+  max-width: 500px;
+  height: 400px;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.item-details__gender--male {
+  color: #4338ca;
+}
+
+.item-details__species--human {
+  color: #7c3aed;
+}
+
+.item-details__gender--female {
+  color: #be185d;
+}
+
+.item-details__gender--other {
+  color: #eb4301;
+}
+
+.item-details__species--other-species,
+.item-details__status--alive {
+  color: #27ae60;
+}
+
+.item-details__status--dead,
+.text-red-700 {
+  color: #e74c3c;
+}
+
+.text-blue-800 {
+  color: #2c3e50;
+}
+
+.item-details__location {
+}
+
+.item-details__close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  background: transparent;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.item-details__close:hover {
+  color: #8439ba;
+}
