@@ -55,3 +55,11 @@
 - **Decision & justification:** Chose both levels because the provider test checks the Context contract and document theme attribute, while the switch test checks accessible user interaction and changing button label.
 - **Concepts explained:** Provider-level tests isolate Context behavior; component tests exercise accessible behavior from the user's perspective.
 - **TODO:** Add Playwright theme-toggle coverage.
+
+## 2026-12-28 — Product catalog and cart state ownership
+
+- **Did:** Kept product fetching and request state in `useProducts()` and cart state/actions in the Zustand store.
+- **Options considered:** Keep server-owned product data in the fetching hook while storing client-owned cart state in Zustand, or move both product data and cart into Zustand; weighed data ownership, request lifecycle, task criteria, and the need for selective cart subscriptions. Reviewed the Zustand path and store-shape considerations in `docs/state-management.md` alongside Feature 3 in `docs/TASK.md`.
+- **Decision & justification:** Chose the existing separation because API products are server state, while the cart is app-owned client state; keeping each mechanism responsible for its own data avoids mixing request data with user changes and still uses Zustand for selective cart updates.
+- **Concepts explained:** Server state originates outside the app and has a request lifecycle; client state is managed by the app. Props can pass fetched catalog data through components that need it.
+- **TODO:** None for this decision.
