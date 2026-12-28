@@ -39,3 +39,19 @@
 - **Decision & justification:** Chose a `page.route` mock because this scenario checks adding an item, persistence in `localStorage`, and restored UI—not the external API. A mock avoids false failures from network outages, slow responses, or changing server data.
 - **Concepts explained:** A route mock makes E2E data deterministic and keeps the test focused on the application's user-visible behavior.
 - **TODO:** None for this step.
+
+## 2026-12-28 — Context for theme and Zustand for cart
+
+- **Did:** Added the React Context-based theme provider and theme switch, while keeping cart state in Zustand.
+- **Options considered:** React Context vs Zustand for theme and cart; weighed update frequency, selective subscriptions, and the components affected by state changes. Reviewed `docs/context-api.md` and `docs/TASK.md`.
+- **Decision & justification:** Chose React Context for theme because it changes rarely and a theme change is expected to affect the whole interface; chose to keep Zustand for the cart because frequent quantity updates benefit from selectors and avoiding unrelated rerenders.
+- **Concepts explained:** Context has no selective subscription: every consumer rerenders when the context value changes, which is not a major problem for infrequent, app-wide theme updates. Zustand selectors allow cart components to subscribe only to the relevant state.
+- **TODO:** Add and run theme-context unit tests and Playwright theme-toggle coverage.
+
+## 2026-12-28 — Theme tests
+
+- **Did:** Added provider tests for the initial theme, toggling, and `document.documentElement` synchronization, plus a switch test for the accessible label and user interaction.
+- **Options considered:** Test the provider through a context consumer, test the switch through React Testing Library, or cover both layers; considered whether each test verifies Context state/synchronization or user-visible button behavior. Reviewed the Vitest/RTL references in `docs/README.md`.
+- **Decision & justification:** Chose both levels because the provider test checks the Context contract and document theme attribute, while the switch test checks accessible user interaction and changing button label.
+- **Concepts explained:** Provider-level tests isolate Context behavior; component tests exercise accessible behavior from the user's perspective.
+- **TODO:** Add Playwright theme-toggle coverage.
