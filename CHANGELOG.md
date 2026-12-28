@@ -95,3 +95,11 @@
 - **Decision & justification:** Chose rendered component tests because assertions should verify the interface actually changes after cart actions, not merely that a callback was invoked.
 - **Concepts explained:** Component tests can use the real Zustand store and React Testing Library interactions to cover integration between UI and state.
 - **TODO:** Current `Cart.tsx` shows unit price and quantity but no line subtotal or cart total; total-related assertions are blocked until the student decides what total display to add. Coverage and style checks should be rerun when the terminal is available.
+
+## 2026-12-28 — CardsList and ProductsPage test scope
+
+- **Did:** Added CardsList mapping/empty-list tests and ProductsPage loading/error/catalog/empty-catalog tests; all six focused tests and all 40 project tests pass.
+- **Options considered:** Exercise CardsList with real Card children to verify mapping and empty-list rendering; test ProductsPage through the real hook/network or mock the hook to isolate loading, error, and catalog rendering. Avoid repeating Card's product-detail assertions.
+- **Decision & justification:** Chose list-level mapping assertions and a mocked hook for page states because these verify each component's responsibility directly without duplicating Card or hook behavior tests.
+- **Concepts explained:** Component tests should focus on a component's contract; a mocked hook lets page tests deterministically cover UI states without involving the API lifecycle.
+- **TODO:** Full coverage run passes configured thresholds; CardsList and ProductsPage each have 100% line coverage. Other unrelated coverage gaps remain in CartSummary, CartPage, ThemeContext, and type declarations.
