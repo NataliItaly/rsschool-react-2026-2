@@ -87,3 +87,11 @@
 - **Decision & justification:** Chose `renderHook` and the full listed cases because they directly exercise the hook's loading, success, failure, and cancellation behavior while addressing uncovered lines and branches.
 - **Concepts explained:** Hook tests can inspect its returned state without rendering unrelated page UI; abort signals allow cleanup to cancel pending work.
 - **TODO:** `useProducts.ts` is at 100% line/branch coverage; total project coverage is 74.74% lines and 71.81% statements, below the configured 80% thresholds, with several UI components still uncovered.
+
+## 2026-12-28 — Card and Cart component test scope
+
+- **Did:** Added seven user-visible component tests for product details and add-to-cart behavior, plus cart empty/populated states, unit prices, quantities, quantity controls, and removal. The focused test run passed all seven tests.
+- **Options considered:** Test only action calls/state methods or render the real components against Zustand and assert their visible results; chose the latter to validate behavior from the user's perspective.
+- **Decision & justification:** Chose rendered component tests because assertions should verify the interface actually changes after cart actions, not merely that a callback was invoked.
+- **Concepts explained:** Component tests can use the real Zustand store and React Testing Library interactions to cover integration between UI and state.
+- **TODO:** Current `Cart.tsx` shows unit price and quantity but no line subtotal or cart total; total-related assertions are blocked until the student decides what total display to add. Coverage and style checks should be rerun when the terminal is available.
