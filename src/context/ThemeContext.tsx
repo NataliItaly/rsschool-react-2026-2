@@ -14,12 +14,25 @@ type ThemeProviderProps = {
   children: ReactNode;
 };
 
+const STORAGE_KEY = 'app-theme';
+
+function getInitialTheme(): Theme {
+  const savedTheme = localStorage.getItem(STORAGE_KEY);
+
+  return savedTheme === 'dark' ? 'dark' : 'light';
+}
+
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>('light');
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
 
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === 'light' ? 'dark' : 'light'));
   };
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem(STORAGE_KEY, theme);
+  }, [theme]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
