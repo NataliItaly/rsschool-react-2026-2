@@ -15,17 +15,15 @@ import Header from './components/Header/Header';
 
 export function App() {
   return (
-    <>
-      <ThemeProvider>
-        <BrowserRouter>
-          <Header />
-          <h1 className="visually-hidden">Fake Store</h1>
-          <Routes>
-            <Route path="/" element={<ProductsPage />} />
-            <Route path="/cart" element={<CartPage />} />
-          </Routes>
-        </BrowserRouter>
-      </ThemeProvider>
-    </>
+    <ThemeProvider>
+      <BrowserRouter>
+        <Header />
+        <h1 className="visually-hidden">Fake Store</h1>
+        <Routes>
+          <Route path="/" element={<ProductsPage />} />
+          <Route path="/cart" element={<CartPage />} />
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
