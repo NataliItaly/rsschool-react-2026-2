@@ -37,5 +37,5 @@ test('cart contents remain available after reloading the application', async ({ 
   await page.getByRole('link', { name: /Shopping cart: 1 items/iu }).click();
 
   await expect(page.getByText('E2E Test Product', { exact: true })).toBeVisible();
-  await expect(page.getByText('9.99 €')).toBeVisible();
+  await expect(page.getByText('9.99 €', { exact: true })).toBeVisible();
 });

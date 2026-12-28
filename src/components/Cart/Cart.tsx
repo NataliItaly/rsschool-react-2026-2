@@ -48,6 +48,9 @@ export default function Cart() {
           </li>
         ))}
       </ul>
+      <p className="cart__total-count">
+        Total: {items.reduce((total, item) => total + item.price * item.quantity, 0).toFixed(2)} €
+      </p>
     </section>
   );
 }

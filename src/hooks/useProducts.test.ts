@@ -19,7 +19,7 @@ const product: Product = {
 };
 
 function createDeferred<T>() {
-  let reject: (reason?: unknown) => void;
+  let reject: (reason?: unknown) => void = () => {};
   const promise = new Promise<T>((_resolve, rejectPromise) => {
     reject = rejectPromise;
   });
