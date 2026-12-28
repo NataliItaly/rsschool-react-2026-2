@@ -103,3 +103,19 @@
 - **Decision & justification:** Chose list-level mapping assertions and a mocked hook for page states because these verify each component's responsibility directly without duplicating Card or hook behavior tests.
 - **Concepts explained:** Component tests should focus on a component's contract; a mocked hook lets page tests deterministically cover UI states without involving the API lifecycle.
 - **TODO:** Full coverage run passes configured thresholds; CardsList and ProductsPage each have 100% line coverage. Other unrelated coverage gaps remain in CartSummary, CartPage, ThemeContext, and type declarations.
+
+## 2026-12-28 — E2E user journey plan
+
+- **Did:** Planned E2E coverage in `cart.spec.ts`, `navigation.spec.ts`, and `theme.spec.ts`, organized around the four Feature 9 user journeys plus a separate reload check for Feature 7. The add-to-cart journey includes adding the same product twice and checking cart summary count and total.
+- **Options considered:** Keep all scenarios in one spec or group them by cart actions/persistence, navigation, and theme; cover only navigation persistence or add an explicit reload journey; prioritize visible outcomes over repeating store-level unit checks. Network stubbing with `page.route` was previously chosen for deterministic Fake Store data.
+- **Decision & justification:** Chose three responsibility-based spec files because that keeps cart behavior, route transitions, and theme interaction distinct and easier to maintain; added reload coverage because localStorage persistence is a separate task requirement.
+- **Concepts explained:** E2E tests assert user-visible behavior across the built app; Playwright gives each test an isolated browser context, and reload tests must retain the cart data during the same journey.
+- **TODO:** Implement the finalized scenarios recorded below; clear cart before each journey and preserve it through reload within the reload scenario.
+
+## 2026-12-28 — Final E2E scenarios and shared helpers
+
+- **Did:** Implemented three spec files: `cart.spec.ts` (add/re-add and quantity changes), `navigation.spec.ts` (cart survives route changes and reload), and `theme.spec.ts` (light → dark → light), using shared `mockProducts(page)` and `clearCart(page)` helpers. Playwright reports all seven E2E tests passing.
+- **Options considered:** Keep all coverage in the earlier broad journey outline or make each scenario's interactions and visible assertions explicit; duplicate setup in each spec or share small helpers; persist theme through reload or limit the theme journey to the required toggle behavior.
+- **Decision & justification:** Chose the explicit scenario steps and shared helpers to reduce setup duplication while keeping specs behavior-focused; clear storage before the first navigation, never between add and reload, and do not test theme persistence because it is not a task criterion.
+- **Concepts explained:** `clearCart` must run before `page.goto('/')` so Zustand persistence cannot hydrate stale state; reload persistence is checked within one journey without clearing storage. Cart E2E checks UI summaries/totals rather than store internals.
+- **TODO:** Add explicit Cart total assertions after quantity increases/decreases; current `cart.spec.ts` checks the displayed quantity but not the `19.98 €` / `9.99 €` totals. Oxlint reports 13 warnings and Oxfmt check reports four E2E files needing formatting.
