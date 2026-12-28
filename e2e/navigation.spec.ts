@@ -10,9 +10,9 @@ test.describe('Navigation', () => {
   test('cart persists across navigation', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('button', { name: /add to cart/i }).click();
+    await page.getByRole('button', { name: /add to cart/iu }).click();
 
-    const cartSummary = page.getByRole('link', { name: /shopping cart/i });
+    const cartSummary = page.getByRole('link', { name: /shopping cart/iu });
 
     await expect(cartSummary).toContainText('1');
     await expect(cartSummary).toContainText('9.99');
@@ -35,9 +35,9 @@ test.describe('Navigation', () => {
   test('cart persists after page reload', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('button', { name: /add to cart/i }).click();
+    await page.getByRole('button', { name: /add to cart/iu }).click();
 
-    const cartSummary = page.getByRole('link', { name: /shopping cart/i });
+    const cartSummary = page.getByRole('link', { name: /shopping cart/iu });
 
     await expect(cartSummary).toContainText('1');
     await expect(cartSummary).toContainText('9.99');

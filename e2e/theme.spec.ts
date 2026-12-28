@@ -13,13 +13,13 @@ test.describe('Theme', () => {
 
     await expect(html).toHaveAttribute('data-theme', 'light');
 
-    await page.getByRole('button', { name: /switch to dark theme/i }).click();
+    await page.getByRole('button', { name: /switch to dark theme/iu }).click();
 
     await expect(html).toHaveAttribute('data-theme', 'dark');
 
-    await expect(page.getByRole('button', { name: /switch to light theme/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /switch to light theme/iu })).toBeVisible();
 
-    await page.getByRole('button', { name: /switch to light theme/i }).click();
+    await page.getByRole('button', { name: /switch to light theme/iu }).click();
 
     await expect(html).toHaveAttribute('data-theme', 'light');
   });

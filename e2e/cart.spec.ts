@@ -14,14 +14,14 @@ test.describe('Cart', () => {
     const productCard = page.getByText(testProduct.title, { exact: true });
     await expect(productCard).toBeVisible();
 
-    await page.getByRole('button', { name: /add to cart/i }).click();
+    await page.getByRole('button', { name: /add to cart/iu }).click();
 
-    const cartSummary = page.getByRole('link', { name: /shopping cart/i });
+    const cartSummary = page.getByRole('link', { name: /shopping cart/iu });
 
     await expect(cartSummary).toContainText('1');
     await expect(cartSummary).toContainText('9.99');
 
-    await page.getByRole('button', { name: /add to cart/i }).click();
+    await page.getByRole('button', { name: /add to cart/iu }).click();
 
     await expect(cartSummary).toContainText('2');
     await expect(cartSummary).toContainText('19.98');
@@ -30,7 +30,7 @@ test.describe('Cart', () => {
   test('updates the product quantity and cart total', async ({ page }) => {
     await page.goto('/');
 
-    await page.getByRole('button', { name: /add to cart/i }).click();
+    await page.getByRole('button', { name: /add to cart/iu }).click();
     await page.goto('/cart');
 
     const cartItem = page.getByRole('listitem').filter({ hasText: testProduct.title });
