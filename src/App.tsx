@@ -17,6 +17,7 @@ export function App() {
     <>
       <BrowserRouter>
         <Header />
+        <h1 className="visually-hidden">Fake Store</h1>
         <Routes>
           <Route path="/" element={<ProductsPage />} />
           <Route path="/cart" element={<CartPage />} />
