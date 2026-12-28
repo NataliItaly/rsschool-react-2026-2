@@ -71,3 +71,11 @@
 - **Decision & justification:** Chose the full listed behavior set because the cart store is central to the app and the tests should cover its important logic branches, not only persistence.
 - **Concepts explained:** Store unit tests validate state transitions directly; persistence checks both serialized state and successful rehydration.
 - **TODO:** None for cart store behavior tests.
+
+## 2026-12-28 — Product API unit test scope
+
+- **Did:** Added six unit tests for successful list and single-product requests, HTTP failures, a rejected fetch promise, and AbortSignal forwarding; all six targeted tests pass.
+- **Options considered:** Cover only successful responses or cover the API boundary's success, HTTP/network failures, optional signal, and existing single-product helper; reviewed the Vitest testing reference in `docs/README.md`.
+- **Decision & justification:** Chose the full listed set because `productsApi.ts` has low line coverage (22.22%) and error paths and request options are important behavior to verify.
+- **Concepts explained:** Mocking `fetch` makes API helper tests deterministic and allows testing HTTP errors separately from network rejections.
+- **TODO:** Re-run coverage, Oxlint, and Oxfmt when the terminal is available.
