@@ -1,0 +1,18 @@
+.cart {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.cart__title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cart__empty {
+  font-style: italic;
+  font-size: 22px;
+  color: green;
+}

@@ -5,10 +5,16 @@
   text-decoration: none;
 }
 
-h1 {
+.logo {
+  font-size: 36px;
+  font-weight: 600;
   color: #008e4c;
 }
 
 header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
   padding: 20px;
 }

@@ -7,17 +7,21 @@
  * record each decision in CHANGELOG.md.
  */
 
-import { Main } from './components/Main/Main';
-import Cart from './components/Cart/Cart';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import ProductsPage from './pages/ProductsPage/ProductsPage';
+import CartPage from './pages/CartPage/CartPage';
+import Header from './components/Header/Header';
 
 export function App() {
   return (
     <>
-      <header>
-        <h1>Fake Store</h1>
-      </header>
-      <Cart />
-      <Main />
+      <BrowserRouter>
+        <Header />
+        <Routes>
+          <Route path="/" element={<ProductsPage />} />
+          <Route path="/cart" element={<CartPage />} />
+        </Routes>
+      </BrowserRouter>
     </>
   );
 }

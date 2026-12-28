@@ -1,7 +1,7 @@
-import CardsList from '../CardsList/CardsList';
+import CardsList from '../../components/CardsList/CardsList';
 import useProducts from '../../hooks/useProducts';
 
-export function Main() {
+export default function ProductsPage() {
   const { products, isLoading, error } = useProducts();
 
   if (isLoading) {

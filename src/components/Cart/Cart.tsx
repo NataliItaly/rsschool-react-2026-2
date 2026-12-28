@@ -1,4 +1,5 @@
 import useCartStore from '../../store/cartStore';
+import './cart.css';
 
 export default function Cart() {
   const items = useCartStore((state) => state.items);
@@ -7,9 +8,8 @@ export default function Cart() {
 
   if (items.length === 0) {
     return (
-      <section>
-        <h2>Cart</h2>
-        <p>Your cart is empty.</p>
+      <section className="cart">
+        <p className="cart__empty">Your cart is empty.</p>
       </section>
     );
   }
