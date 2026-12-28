@@ -16,15 +16,15 @@ export default function Cart() {
 
   return (
     <section>
-      <h2>Cart</h2>
-
-      <ul>
+      <ul className="cart__list">
         {items.map((item) => (
-          <li key={item.id}>
-            <span>{item.title}</span>
-            <span>{item.price} €</span>
+          <li className="cart__item" key={item.id}>
+            <img className="cart__item-img" src={item.image} alt={item.title} />
+            <span className="cart__item-title">{item.title}</span>
+            <span className="cart__item-price">{item.price} €</span>
 
             <button
+              className="cart__item-btn cart__item-btn--quantity"
               type="button"
               onClick={() => updateQuantity(item.id, item.quantity - 1)}
               aria-label={`Decrease quantity of ${item.title}`}
@@ -35,6 +35,7 @@ export default function Cart() {
             <span>{item.quantity}</span>
 
             <button
+              className="cart__item-btn cart__item-btn--quantity"
               type="button"
               onClick={() => updateQuantity(item.id, item.quantity + 1)}
               aria-label={`Increase quantity of ${item.title}`}
@@ -42,7 +43,7 @@ export default function Cart() {
               +
             </button>
 
-            <button type="button" onClick={() => removeItem(item.id)}>
+            <button className="cart__item-btn" type="button" onClick={() => removeItem(item.id)}>
               Remove
             </button>
           </li>
