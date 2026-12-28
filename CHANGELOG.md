@@ -79,3 +79,11 @@
 - **Decision & justification:** Chose the full listed set because `productsApi.ts` has low line coverage (22.22%) and error paths and request options are important behavior to verify.
 - **Concepts explained:** Mocking `fetch` makes API helper tests deterministic and allows testing HTTP errors separately from network rejections.
 - **TODO:** Re-run coverage, Oxlint, and Oxfmt when the terminal is available.
+
+## 2026-12-28 — useProducts hook test scope
+
+- **Did:** Added six hook tests for initial loading, successful and empty responses, HTTP/network errors, and abort-on-unmount behavior using React Testing Library `renderHook`; all 27 project tests pass.
+- **Options considered:** Exercise the hook through a full page/component or isolate its lifecycle with `renderHook`; focus on the states and branches still missing from the reported 78.94% line coverage.
+- **Decision & justification:** Chose `renderHook` and the full listed cases because they directly exercise the hook's loading, success, failure, and cancellation behavior while addressing uncovered lines and branches.
+- **Concepts explained:** Hook tests can inspect its returned state without rendering unrelated page UI; abort signals allow cleanup to cancel pending work.
+- **TODO:** `useProducts.ts` is at 100% line/branch coverage; total project coverage is 74.74% lines and 71.81% statements, below the configured 80% thresholds, with several UI components still uncovered.
