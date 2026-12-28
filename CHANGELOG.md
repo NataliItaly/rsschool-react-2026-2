@@ -63,3 +63,11 @@
 - **Decision & justification:** Chose the existing separation because API products are server state, while the cart is app-owned client state; keeping each mechanism responsible for its own data avoids mixing request data with user changes and still uses Zustand for selective cart updates.
 - **Concepts explained:** Server state originates outside the app and has a request lifecycle; client state is managed by the app. Props can pass fetched catalog data through components that need it.
 - **TODO:** None for this decision.
+
+## 2026-12-28 — Cart store behavior test scope
+
+- **Did:** Added focused store tests for initial state, add/increment/append behavior, removal, quantity changes including non-positive values, missing IDs, and localStorage persistence/rehydration.
+- **Options considered:** Test only persistence vs cover each store action and its branches; prioritized repeat addition, targeted removal, and quantity updates because they contain the core branching behavior. Reviewed the Vitest references in `docs/README.md` and the Zustand testing guidance in `docs/state-management.md`.
+- **Decision & justification:** Chose the full listed behavior set because the cart store is central to the app and the tests should cover its important logic branches, not only persistence.
+- **Concepts explained:** Store unit tests validate state transitions directly; persistence checks both serialized state and successful rehydration.
+- **TODO:** None for cart store behavior tests.
