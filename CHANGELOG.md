@@ -14,4 +14,28 @@
 - **Options considered:** Redux Toolkit vs Zustand, weighing structure, setup, selective subscriptions, middleware, testing, and the Task 4 query-library pairing; reviewed `docs/state-management.md` → Theory and Questions to weigh. For cart entries, considered storing the full product with quantity vs only `id` and `quantity`.
 - **Decision & justification:** Chose Zustand because it provides the needed cart functionality with less setup and boilerplate, while supporting selectors, middleware, and isolated store testing. Chose to store the full product with quantity so the cart can directly display product details and calculate its cost without looking products up separately.
 - **Concepts explained:** Zustand selectors let components subscribe to specific state; storing product fields in each cart item makes those fields immediately available to the cart UI.
-- **TODO:** Decide and implement cart persistence across reloads; add and run store/component tests.
+- **TODO:** Add and run store/component tests.
+
+## 2026-12-28 — Cart persistence approach
+
+- **Did:** Added Zustand's `persist` middleware and limited persisted state to cart items with `partialize`.
+- **Options considered:** Zustand's persistence middleware vs custom synchronization with `localStorage`; weighed synchronization ownership, rehydration, testability, and reviewed the Zustand persistence guidance in `docs/state-management.md`.
+- **Decision & justification:** Chose Zustand `persist` because the cart is simple and the middleware already handles synchronization; `partialize` persists only items, while store actions are recreated at startup. Restoration is now verified at store and user-flow levels.
+- **Concepts explained:** `partialize` selects which store fields are serialized; actions are functions and are not part of the persisted cart data.
+- **TODO:** Add and run remaining store/component tests.
+
+## 2026-12-28 — Cart persistence testing strategy
+
+- **Did:** Added a Vitest store test for rehydrating cart items and confirming store actions remain available, plus a Playwright reload journey. Updated the existing smoke-test heading to match the app; all E2E tests pass.
+- **Options considered:** Store-level hydration test, user-visible E2E reload test, or both; weighed whether each checks store persistence mechanics or behavior from the user's perspective. For E2E networking, considered stubbing the API with `page.route` vs using the real service, weighing CI reproducibility and whether the test is meant to verify cart persistence or the external API. Reviewed `docs/README.md` → Vitest/RTL and Playwright.
+- **Decision & justification:** Chose both because they test different application levels: Vitest checks Zustand save/restore behavior, while Playwright checks that the user's cart remains after reloading; this separates unit and E2E responsibilities.
+- **Concepts explained:** Unit tests isolate store behavior; E2E tests exercise the running application through a user journey.
+- **TODO:** Add and run remaining store/component tests.
+
+## 2026-12-28 — E2E product API isolation
+
+- **Did:** Stubbed the product API with Playwright `page.route` in the cart reload E2E journey; the test passes.
+- **Options considered:** Stub products with Playwright `page.route` or call the real Fake Store API; weighed CI reliability against whether this scenario needs to test the external service. Reviewed `docs/README.md` → Playwright.
+- **Decision & justification:** Chose a `page.route` mock because this scenario checks adding an item, persistence in `localStorage`, and restored UI—not the external API. A mock avoids false failures from network outages, slow responses, or changing server data.
+- **Concepts explained:** A route mock makes E2E data deterministic and keeps the test focused on the application's user-visible behavior.
+- **TODO:** None for this step.
