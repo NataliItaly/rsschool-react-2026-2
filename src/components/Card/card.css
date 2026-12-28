@@ -1,4 +1,7 @@
 .card {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
   transition: 0.4s ease-in;
 }
 
@@ -20,6 +23,7 @@
 
 .card__btn {
   padding: 7px 15px;
+  color: #fff;
   background: #00af5e;
   border: none;
   transition: 0.3s;

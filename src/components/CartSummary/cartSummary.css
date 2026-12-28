@@ -21,11 +21,13 @@
   position: absolute;
   top: 0;
   right: 0;
+  color: var(--color-text);
 }
 
 .cart-summary__total {
   position: absolute;
   bottom: -10px;
   right: 0;
+  color: var(--color-text);
   font-size: 10px;
 }

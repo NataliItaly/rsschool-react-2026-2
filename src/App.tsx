@@ -7,6 +7,7 @@
  * record each decision in CHANGELOG.md.
  */
 
+import { ThemeProvider } from './context/ThemeContext';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ProductsPage from './pages/ProductsPage/ProductsPage';
 import CartPage from './pages/CartPage/CartPage';
@@ -15,14 +16,16 @@ import Header from './components/Header/Header';
 export function App() {
   return (
     <>
-      <BrowserRouter>
-        <Header />
-        <h1 className="visually-hidden">Fake Store</h1>
-        <Routes>
-          <Route path="/" element={<ProductsPage />} />
-          <Route path="/cart" element={<CartPage />} />
-        </Routes>
-      </BrowserRouter>
+      <ThemeProvider>
+        <BrowserRouter>
+          <Header />
+          <h1 className="visually-hidden">Fake Store</h1>
+          <Routes>
+            <Route path="/" element={<ProductsPage />} />
+            <Route path="/cart" element={<CartPage />} />
+          </Routes>
+        </BrowserRouter>
+      </ThemeProvider>
     </>
   );
 }
