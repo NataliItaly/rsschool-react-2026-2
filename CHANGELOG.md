@@ -119,3 +119,11 @@
 - **Decision & justification:** Chose the explicit scenario steps and shared helpers to reduce setup duplication while keeping specs behavior-focused; clear storage before the first navigation, never between add and reload, and do not test theme persistence because it is not a task criterion.
 - **Concepts explained:** `clearCart` must run before `page.goto('/')` so Zustand persistence cannot hydrate stale state; reload persistence is checked within one journey without clearing storage. Cart E2E checks UI summaries/totals rather than store internals.
 - **TODO:** Add explicit Cart total assertions after quantity increases/decreases; current `cart.spec.ts` checks the displayed quantity but not the `19.98 €` / `9.99 €` totals. Oxlint reports 13 warnings and Oxfmt check reports four E2E files needing formatting.
+
+## 2026-12-28 — Context for theme and Zustand for cart
+
+- **Did:** Added the React Context-based theme provider and theme switch, while keeping cart state in Zustand.
+- **Options considered:** Compared React Context and Zustand for managing theme and cart state, considering update frequency, selective subscriptions, and the components affected by state changes. Reviewed `docs/context-api.md` and `docs/TASK.md`.
+- **Decision & justification:** Chose React Context for the theme because it changes infrequently and a theme change is expected to affect the entire interface. Kept Zustand for the cart because frequent quantity updates benefit from selectors, allowing components to subscribe only to the state they need and avoid unrelated rerenders.
+- **Concepts explained:** Context does not provide built-in selective subscriptions: components consuming a changed context value are notified of the update. This is acceptable for infrequent, app-wide theme changes. Zustand selectors provide more granular subscriptions, which are useful for frequently updated cart state.
+- **Testing:** Added and ran theme-context unit tests and Playwright coverage for theme toggling.
