@@ -1,0 +1,33 @@
+.cart-summary {
+  padding: 10px;
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cart-summary__icon {
+  display: block;
+  width: 30px;
+  color: #00af5e;
+  transition: 0.3s;
+}
+
+.cart-summary:hover .cart__icon {
+  color: #02dd77;
+}
+
+.cart-summary__count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--color-text);
+}
+
+.cart-summary__total {
+  position: absolute;
+  bottom: -10px;
+  right: 0;
+  color: var(--color-text);
+  font-size: 10px;
+}
